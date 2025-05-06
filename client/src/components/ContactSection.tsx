@@ -87,7 +87,7 @@ const ContactSection: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-bold mb-1">Email</h4>
-                    <p>sksbus@gmail.com</p>
+                    <p>info@sksbusiness.co.za</p>
                   </div>
                 </div>
                 
@@ -103,41 +103,7 @@ const ContactSection: React.FC = () => {
               </div>
             </div>
             
-            <div>
-              <h3 className="text-2xl font-bold font-montserrat mb-6">Our Branches</h3>
-              
-              <div className="space-y-4">
-                <div className="flex items-start">
-                  <div className="mr-4 bg-[#F37022] rounded-full p-3 text-white flex items-center justify-center">
-                    <Building className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold mb-1">North West</h4>
-                    <p>195 Thabo Mbeki St, Rustenburg North, 0302</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start">
-                  <div className="mr-4 bg-[#F37022] rounded-full p-3 text-white flex items-center justify-center">
-                    <Building className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold mb-1">Mpumalanga</h4>
-                    <p>1 De Jager St, Volksrust, 2470</p>
-                  </div>
-                </div>
-                
-                <div className="flex items-start">
-                  <div className="mr-4 bg-[#F37022] rounded-full p-3 text-white flex items-center justify-center">
-                    <Award className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold mb-1">NHBRC Registration</h4>
-                    <p>1-378-3220</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+
           </div>
           
           <div>

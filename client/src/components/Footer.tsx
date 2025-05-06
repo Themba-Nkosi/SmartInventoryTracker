@@ -20,11 +20,10 @@ const Footer: React.FC = () => {
               <img 
                 src={verticalLogo} 
                 alt="SKS Business Solutions" 
-                className="h-24 w-auto" 
+                className="h-32 w-auto" 
               />
             </div>
             <p className="mb-4">Build. Grow. Inspire.</p>
-            <p className="text-sm opacity-70">NHBRC Reg: 1-378-3220</p>
           </div>
           
           <div>
@@ -74,11 +73,9 @@ const Footer: React.FC = () => {
           </div>
           
           <div>
-            <h3 className="text-xl font-bold font-montserrat mb-4">Our Offices</h3>
+            <h3 className="text-xl font-bold font-montserrat mb-4">Our Office</h3>
             <ul className="space-y-2 text-sm">
-              <li>Head Office: Roodepoort, Gauteng</li>
-              <li>Rustenburg, North West</li>
-              <li>Volksrust, Mpumalanga</li>
+              <li>1163 Frans Venter Street, Eternia Avenue, Roodepoort 1709</li>
             </ul>
           </div>
           
@@ -86,7 +83,7 @@ const Footer: React.FC = () => {
             <h3 className="text-xl font-bold font-montserrat mb-4">Contact</h3>
             <ul className="space-y-2 text-sm">
               <li>011 674 0922</li>
-              <li>sksbus@gmail.com</li>
+              <li>info@sksbusiness.co.za</li>
             </ul>
             <div className="flex space-x-4 mt-4">
               <a href="#" className="text-white hover:text-[#F37022] transition-colors">

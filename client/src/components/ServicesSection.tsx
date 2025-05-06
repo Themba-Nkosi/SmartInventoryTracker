@@ -19,11 +19,11 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, icon, ima
 
   return (
     <div className="bg-white rounded-lg shadow-lg overflow-hidden transition-transform hover:scale-105">
-      <div className="h-48 bg-[#1A1A1A] overflow-hidden">
+      <div className="h-48 bg-[#1A1A1A] overflow-hidden relative">
         <img src={image} alt={title} className="w-full h-full object-cover" />
       </div>
-      <div className="p-6">
-        <div className="w-16 h-16 rounded-full bg-[#F37022] flex items-center justify-center -mt-14 mb-4 border-4 border-white shadow-md">
+      <div className="p-6 relative">
+        <div className="w-16 h-16 rounded-full bg-[#F37022] flex items-center justify-center -mt-14 mb-4 border-4 border-white shadow-md z-10 relative">
           {icon}
         </div>
         <h3 className="text-xl font-bold font-montserrat mb-2">{title}</h3>
