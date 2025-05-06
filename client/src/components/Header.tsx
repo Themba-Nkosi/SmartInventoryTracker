@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'wouter';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import horizontalLogo from '../assets/PNG HORIZONTAL.png';
 
 const Header: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -44,13 +45,15 @@ const Header: React.FC = () => {
     <header className={`fixed w-full bg-white z-50 transition-shadow duration-300 ${isScrolled ? 'shadow-md' : ''}`}>
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         <div className="flex items-center">
-          <div className="text-2xl font-bold font-montserrat text-[#1A1A1A]">
-            <Link href="/">
-              <a className="focus:outline-none">
-                <span className="text-[#F37022]">SKS</span> Business Solutions
-              </a>
-            </Link>
-          </div>
+          <Link href="/">
+            <a className="focus:outline-none">
+              <img 
+                src={horizontalLogo} 
+                alt="SKS Business Solutions" 
+                className="h-12 w-auto" 
+              />
+            </a>
+          </Link>
         </div>
         
         {/* Mobile menu button */}

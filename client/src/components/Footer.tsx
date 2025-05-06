@@ -1,5 +1,6 @@
 import React from 'react';
 import { Facebook, Linkedin, Twitter, Instagram } from 'lucide-react';
+import verticalLogo from '../assets/VERTICAL ORANGE.png';
 
 const Footer: React.FC = () => {
   const scrollToSection = (id: string) => {
@@ -15,7 +16,13 @@ const Footer: React.FC = () => {
       <div className="container mx-auto px-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
           <div>
-            <h3 className="text-xl font-bold font-montserrat mb-4">SKS Business Solutions</h3>
+            <div className="mb-4">
+              <img 
+                src={verticalLogo} 
+                alt="SKS Business Solutions" 
+                className="h-24 w-auto" 
+              />
+            </div>
             <p className="mb-4">Build. Grow. Inspire.</p>
             <p className="text-sm opacity-70">NHBRC Reg: 1-378-3220</p>
           </div>
