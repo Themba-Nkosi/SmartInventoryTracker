@@ -4,19 +4,19 @@
 
 :root {
   --background: 0 0% 100%;
-  --foreground: 0 0% 10%;
+  --foreground: 0 0% 19%; /* #303030 */
   --muted: 0 0% 85%;
   --muted-foreground: 0 0% 40%;
   --popover: 0 0% 100%;
-  --popover-foreground: 0 0% 10%;
+  --popover-foreground: 0 0% 19%; /* #303030 */
   --card: 0 0% 100%;
-  --card-foreground: 0 0% 10%;
+  --card-foreground: 0 0% 19%; /* #303030 */
   --border: 0 0% 85%;
   --input: 0 0% 85%;
   --primary: 24 90% 54%;
   --primary-foreground: 0 0% 100%;
   --secondary: 0 0% 85%;
-  --secondary-foreground: 0 0% 10%;
+  --secondary-foreground: 0 0% 19%; /* #303030 */
   --accent: 24 90% 54%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 84% 60%;
@@ -26,19 +26,19 @@
 }
 
 .dark {
-  --background: 0 0% 10%;
+  --background: 0 0% 19%; /* #303030 */
   --foreground: 0 0% 100%;
-  --muted: 0 0% 20%;
+  --muted: 0 0% 25%; /* #303030 based */
   --muted-foreground: 0 0% 70%;
-  --popover: 0 0% 10%;
+  --popover: 0 0% 19%; /* #303030 */
   --popover-foreground: 0 0% 100%;
-  --card: 0 0% 10%;
+  --card: 0 0% 19%; /* #303030 */
   --card-foreground: 0 0% 100%;
-  --border: 0 0% 20%;
-  --input: 0 0% 20%;
+  --border: 0 0% 25%; /* #303030 based */
+  --input: 0 0% 25%; /* #303030 based */
   --primary: 24 90% 54%;
   --primary-foreground: 0 0% 100%;
-  --secondary: 0 0% 20%;
+  --secondary: 0 0% 25%; /* #303030 based */
   --secondary-foreground: 0 0% 100%;
   --accent: 24 90% 54%;
   --accent-foreground: 0 0% 100%;
@@ -97,8 +97,8 @@
   bottom: 0;
   background-image: repeating-linear-gradient(
     -45deg, 
-    rgba(26, 26, 26, 0.1), 
-    rgba(26, 26, 26, 0.1) 10px, 
+    rgba(48, 48, 48, 0.1), 
+    rgba(48, 48, 48, 0.1) 10px, 
     rgba(243, 112, 34, 0.05) 10px, 
     rgba(243, 112, 34, 0.05) 20px
   );
@@ -120,7 +120,7 @@
   width: 200%;
   height: 100%;
   background: linear-gradient(45deg, rgba(243, 112, 34, 0.6) 25%, transparent 25%), 
-              linear-gradient(-45deg, rgba(26, 26, 26, 0.9) 15%, transparent 15%);
+              linear-gradient(-45deg, rgba(48, 48, 48, 0.9) 15%, transparent 15%);
   background-size: 50px 50px;
   transform: rotate(-20deg);
   z-index: -1;

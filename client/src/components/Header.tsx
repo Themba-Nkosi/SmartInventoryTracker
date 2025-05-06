@@ -42,7 +42,7 @@ const Header: React.FC = () => {
   };
 
   return (
-    <header className={`fixed w-full bg-[#1A1A1A] scaffold-pattern z-50 transition-shadow duration-300 ${isScrolled ? 'shadow-md' : ''}`}>
+    <header className={`fixed w-full bg-[#303030] scaffold-pattern z-50 transition-shadow duration-300 ${isScrolled ? 'shadow-md' : ''}`}>
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         <div className="flex items-center">
           <Link href="/">
@@ -85,7 +85,7 @@ const Header: React.FC = () => {
       </div>
       
       {/* Mobile navigation menu */}
-      <div className={`lg:hidden bg-[#1A1A1A] scaffold-pattern w-full shadow-md ${mobileMenuOpen ? 'block' : 'hidden'}`}>
+      <div className={`lg:hidden bg-[#303030] scaffold-pattern w-full shadow-md ${mobileMenuOpen ? 'block' : 'hidden'}`}>
         <div className="container mx-auto px-4 py-3">
           <nav className="flex flex-col space-y-3 font-montserrat text-sm">
             <button onClick={() => scrollToSection('home')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Home</button>

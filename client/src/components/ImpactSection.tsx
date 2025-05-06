@@ -56,7 +56,7 @@ const ImpactSection: React.FC = () => {
   };
 
   return (
-    <section id="impact" className="py-16 md:py-24 relative diagonal-box scaffold-pattern overflow-visible bg-[#1A1A1A] text-white">
+    <section id="impact" className="py-16 md:py-24 relative diagonal-box scaffold-pattern overflow-visible bg-[#303030] text-white">
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-4">Our <span className="text-white">Impact</span></h2>
