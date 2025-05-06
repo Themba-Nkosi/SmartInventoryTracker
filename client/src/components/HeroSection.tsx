@@ -21,6 +21,8 @@ const HeroSection: React.FC = () => {
       />
       
       <div className="absolute inset-0 z-0 diagonal-box"></div>
+      <div className="absolute inset-0 z-0 diagonal-stripe"></div>
+      <div className="absolute inset-0 z-0 scaffold-pattern"></div>
       
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-3xl text-white">
