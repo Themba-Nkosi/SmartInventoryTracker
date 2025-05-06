@@ -46,7 +46,7 @@ const Header: React.FC = () => {
       <div className="container mx-auto px-4 py-3 flex items-center justify-between">
         <div className="flex items-center">
           <Link href="/">
-            <a className="focus:outline-none">
+            <a className="focus:outline-none flex items-center">
               <img 
                 src={sksIcon} 
                 alt="SKS Business Solutions" 
@@ -64,6 +64,7 @@ const Header: React.FC = () => {
             size="icon"
             onClick={toggleMenu}
             aria-label="Toggle menu"
+            className="border-[#F37022] text-[#F37022] hover:bg-[#F37022] hover:text-white"
           >
             {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </Button>
