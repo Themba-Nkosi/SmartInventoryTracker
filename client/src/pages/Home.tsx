@@ -18,12 +18,19 @@ const Home: React.FC = () => {
       </Helmet>
       <main>
         <HeroSection />
+        <div className="diagonal-divider"></div>
         <AboutSection />
+        <div className="diagonal-divider-reverse"></div>
         <ServicesSection />
+        <div className="diagonal-divider-center"></div>
         <ProjectsSection />
+        <div className="diagonal-divider"></div>
         <ImpactSection />
+        <div className="diagonal-divider-reverse"></div>
         <FounderSection />
+        <div className="diagonal-divider-center"></div>
         <ClientsSection />
+        <div className="diagonal-divider"></div>
         <ContactSection />
       </main>
     </>
