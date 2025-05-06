@@ -7,7 +7,6 @@ import ImpactSection from '@/components/ImpactSection';
 import FounderSection from '@/components/FounderSection';
 import ClientsSection from '@/components/ClientsSection';
 import ContactSection from '@/components/ContactSection';
-import LogoMeaningSection from '@/components/LogoMeaningSection';
 import { Helmet } from 'react-helmet';
 
 const Home: React.FC = () => {
@@ -22,7 +21,6 @@ const Home: React.FC = () => {
         <AboutSection />
         <ServicesSection />
         <ProjectsSection />
-        <LogoMeaningSection />
         <ImpactSection />
         <FounderSection />
         <ClientsSection />
