@@ -7,6 +7,7 @@ import ImpactSection from '@/components/ImpactSection';
 import FounderSection from '@/components/FounderSection';
 import ClientsSection from '@/components/ClientsSection';
 import ContactSection from '@/components/ContactSection';
+import DiagonalBanner from '@/components/DiagonalBanner';
 import { Helmet } from 'react-helmet';
 
 const Home: React.FC = () => {
@@ -18,11 +19,26 @@ const Home: React.FC = () => {
       </Helmet>
       <main>
         <HeroSection />
-        <div className="diagonal-divider"></div>
+        <DiagonalBanner 
+          title="Building Excellence" 
+          subtitle="Innovative solutions for construction and maintenance"
+        >
+          <p className="text-lg opacity-80">
+            Our commitment to quality and integrity drives everything we do.
+          </p>
+        </DiagonalBanner>
         <AboutSection />
         <div className="diagonal-divider-reverse"></div>
         <ServicesSection />
         <div className="diagonal-divider-center"></div>
+        <DiagonalBanner 
+          title="Our Projects" 
+          subtitle="Transforming visions into reality through quality craftsmanship"
+        >
+          <p className="text-lg opacity-80">
+            Browse our portfolio of completed projects across residential, commercial, and industrial sectors.
+          </p>
+        </DiagonalBanner>
         <ProjectsSection />
         <div className="diagonal-divider"></div>
         <ImpactSection />

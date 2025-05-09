@@ -288,6 +288,55 @@
   z-index: 2;
 }
 
+/* Diagonal Banner */
+.diagonal-banner-container {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.diagonal-banner-top {
+  position: relative;
+  background-color: #303030; /* Changed to match brand charcoal color */
+  padding-bottom: 70px;
+  /* Use clip-path for the diagonal cut at the bottom */
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 70px), 0 100%);
+  z-index: 2;
+}
+
+.diagonal-banner-bottom {
+  position: relative;
+  margin-top: -70px; /* Negative margin to ensure seamless connection */
+  background: repeating-linear-gradient(
+    -45deg,
+    #F37022,
+    #F37022 10px,
+    #6C3B1C 10px,
+    #6C3B1C 20px
+  );
+  padding-top: 100px; /* Extra padding to account for the overlap */
+  padding-bottom: 40px;
+  z-index: 1;
+}
+
+/* Media query for mobile responsiveness */
+@media (max-width: 768px) {
+  .diagonal-banner-top {
+    padding-bottom: 50px;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 50px), 0 100%);
+  }
+  
+  .diagonal-banner-bottom {
+    margin-top: -50px;
+    padding-top: 70px;
+  }
+  
+  .diagonal-banner-top .container {
+    padding-top: 40px;
+    padding-bottom: 20px;
+  }
+}
+
 /* Client logo slider */
 .client-slider {
   overflow: hidden;
