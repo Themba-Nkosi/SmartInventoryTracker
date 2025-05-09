@@ -19,23 +19,34 @@ const Home: React.FC = () => {
       </Helmet>
       <main>
         <HeroSection />
+        <div className="mt-16"></div>
         <DiagonalBanner 
           title="Building Excellence" 
           subtitle="Innovative solutions for construction and maintenance"
+          bottomContent={
+            <div className="flex items-center justify-center">
+              <div className="h-1 w-20 bg-white opacity-40 rounded-full"></div>
+            </div>
+          }
         >
-          <p className="text-lg opacity-80">
+          <p className="text-lg md:text-xl opacity-80">
             Our commitment to quality and integrity drives everything we do.
           </p>
         </DiagonalBanner>
         <AboutSection />
         <div className="diagonal-divider-reverse"></div>
         <ServicesSection />
-        <div className="diagonal-divider-center"></div>
+        <div className="mt-16"></div>
         <DiagonalBanner 
           title="Our Projects" 
           subtitle="Transforming visions into reality through quality craftsmanship"
+          bottomContent={
+            <div className="flex items-center justify-center">
+              <div className="h-1 w-20 bg-white opacity-40 rounded-full"></div>
+            </div>
+          }
         >
-          <p className="text-lg opacity-80">
+          <p className="text-lg md:text-xl opacity-80">
             Browse our portfolio of completed projects across residential, commercial, and industrial sectors.
           </p>
         </DiagonalBanner>
