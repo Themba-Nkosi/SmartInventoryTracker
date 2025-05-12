@@ -33,7 +33,6 @@ const Home: React.FC = () => {
           </p>
         </DiagonalBanner>
         <AboutSection />
-        <div className="diagonal-divider-reverse"></div>
         <ServicesSection />
         <DiagonalBanner
           title="Our Projects"
@@ -49,13 +48,9 @@ const Home: React.FC = () => {
           </p>
         </DiagonalBanner>
         <ProjectsSection />
-        <div className="diagonal-divider"></div>
         <ImpactSection />
-        <div className="diagonal-divider-reverse"></div>
         <FounderSection />
-        <div className="diagonal-divider-center"></div>
         <ClientsSection />
-        <div className="diagonal-divider"></div>
         <ContactSection />
       </main>
     </>
