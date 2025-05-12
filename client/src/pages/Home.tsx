@@ -19,9 +19,8 @@ const Home: React.FC = () => {
       </Helmet>
       <main>
         <HeroSection />
-        <div className="mt-16"></div>
-        <DiagonalBanner 
-          title="Building Excellence" 
+        <DiagonalBanner
+          title="Building Excellence"
           subtitle="Innovative solutions for construction and maintenance"
           bottomContent={
             <div className="flex items-center justify-center">
@@ -36,9 +35,8 @@ const Home: React.FC = () => {
         <AboutSection />
         <div className="diagonal-divider-reverse"></div>
         <ServicesSection />
-        <div className="mt-16"></div>
-        <DiagonalBanner 
-          title="Our Projects" 
+        <DiagonalBanner
+          title="Our Projects"
           subtitle="Transforming visions into reality through quality craftsmanship"
           bottomContent={
             <div className="flex items-center justify-center">
