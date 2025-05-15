@@ -67,7 +67,7 @@ const csiInitiatives = [
     id: 5,
     title: 'Women in Construction',
     shortDescription: 'Empowering women through specialized training and employment opportunities in construction.',
-    fullDescription: 'Women in Construction aims to address gender inequality in the industry by providing specialized training and mentorship for women. The program covers technical skills, project management, and leadership development. By creating a supportive environment for women to enter and thrive in construction, we're helping to diversify the workforce and open new career pathways.',
+    fullDescription: "Women in Construction aims to address gender inequality in the industry by providing specialized training and mentorship for women. The program covers technical skills, project management, and leadership development. By creating a supportive environment for women to enter and thrive in construction, we are helping to diversify the workforce and open new career pathways.",
     image: 'https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D',
     impact: [
       'Trained 50+ women in various construction trades',

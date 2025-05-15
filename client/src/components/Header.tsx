@@ -74,11 +74,11 @@ const Header: React.FC = () => {
           <button onClick={() => scrollToSection('about')} className="text-[#F37022] hover:text-white transition-colors">About Us</button>
           <button onClick={() => scrollToSection('services')} className="text-[#F37022] hover:text-white transition-colors">Our Services</button>
           <button onClick={() => scrollToSection('projects')} className="text-[#F37022] hover:text-white transition-colors">Projects</button>
-          <button onClick={() => scrollToSection('gallery')} className="text-[#F37022] hover:text-white transition-colors">Gallery</button>
+          <Link href="/gallery" className="text-[#F37022] hover:text-white transition-colors">Gallery</Link>
           <button onClick={() => scrollToSection('impact')} className="text-[#F37022] hover:text-white transition-colors">Our Impact</button>
-          <button onClick={() => scrollToSection('csi')} className="text-[#F37022] hover:text-white transition-colors">CSI</button>
+          <Link href="/csi" className="text-[#F37022] hover:text-white transition-colors">CSI</Link>
           <button onClick={() => scrollToSection('clients')} className="text-[#F37022] hover:text-white transition-colors">Clients</button>
-          <button onClick={() => scrollToSection('vacancies')} className="text-[#F37022] hover:text-white transition-colors">Careers</button>
+          <Link href="/vacancies" className="text-[#F37022] hover:text-white transition-colors">Careers</Link>
           <Button onClick={() => scrollToSection('contact')} className="bg-[#F37022] hover:bg-[#F37022]/90 text-white">
             Contact Us
           </Button>
@@ -93,11 +93,11 @@ const Header: React.FC = () => {
             <button onClick={() => scrollToSection('about')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">About Us</button>
             <button onClick={() => scrollToSection('services')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Our Services</button>
             <button onClick={() => scrollToSection('projects')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Projects</button>
-            <button onClick={() => scrollToSection('gallery')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Gallery</button>
+            <Link href="/gallery" onClick={closeMenu} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Gallery</Link>
             <button onClick={() => scrollToSection('impact')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Our Impact</button>
-            <button onClick={() => scrollToSection('csi')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">CSI</button>
+            <Link href="/csi" onClick={closeMenu} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">CSI</Link>
             <button onClick={() => scrollToSection('clients')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Clients</button>
-            <button onClick={() => scrollToSection('vacancies')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Careers</button>
+            <Link href="/vacancies" onClick={closeMenu} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Careers</Link>
             <Button onClick={() => scrollToSection('contact')} className="py-2 bg-[#F37022] hover:bg-[#F37022]/90 text-white w-full">
               Contact Us
             </Button>
