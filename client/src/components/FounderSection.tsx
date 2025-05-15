@@ -1,4 +1,5 @@
 import React from 'react';
+import founderImage from '../assets/20240103_143339.jpg';
 
 const FounderSection: React.FC = () => {
   return (
@@ -13,7 +14,7 @@ const FounderSection: React.FC = () => {
           <div className="flex flex-col md:flex-row items-center md:space-x-8">
             <div className="mb-6 md:mb-0 md:w-1/3">
               <img 
-                src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=400&q=80" 
+                src={founderImage} 
                 alt="SKS Founder" 
                 className="rounded-full w-48 h-48 object-cover mx-auto shadow-lg border-4 border-white"
               />
