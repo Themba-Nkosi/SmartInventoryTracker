@@ -16,7 +16,7 @@ const FounderSection: React.FC = () => {
               <img 
                 src={founderImage} 
                 alt="SKS Founder" 
-                className="rounded-full w-48 h-48 object-cover mx-auto shadow-lg border-4 border-white"
+                className="rounded-full w-64 h-64 object-cover mx-auto shadow-lg border-4 border-white"
               />
             </div>
             
