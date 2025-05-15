@@ -2,21 +2,28 @@ import type { Express, Request, Response } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { insertContactSubmissionSchema } from "@shared/schema";
-import nodemailer from 'nodemailer';
 import { z } from "zod";
+import { sessionMiddleware } from "./sessionConfig";
+import adminRoutes from "./adminRoutes";
+import publicApiRoutes from "./publicApiRoutes";
+import path from "path";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Session middleware
+  app.use(sessionMiddleware);
+  
+  // Register API routes
+  app.use('/api/admin', adminRoutes);
+  app.use('/api/public', publicApiRoutes);
+  
   // Contact form submission route
   app.post('/api/contact', async (req: Request, res: Response) => {
     try {
       // Validate the request body using zod schema
       const validatedData = insertContactSubmissionSchema.parse(req.body);
       
-      // Store the submission in memory
-      const submission = await storage.createContactSubmission({
-        ...validatedData,
-        createdAt: new Date().toISOString()
-      });
+      // Store the submission in database
+      const submission = await storage.createContactSubmission(validatedData);
       
       // In a real application, you might want to send an email notification
       // For now, we'll just simulate that
@@ -41,6 +48,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
         message: 'An error occurred while processing your request' 
       });
     }
+  });
+
+  // Admin panel route - serve the admin panel for any routes starting with /admin
+  app.get('/admin/*', (req, res) => {
+    res.sendFile(path.join(__dirname, '../client/dist/index.html'));
   });
 
   const httpServer = createServer(app);
