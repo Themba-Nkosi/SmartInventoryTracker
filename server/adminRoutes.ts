@@ -1,0 +1,317 @@
+import { Router, Request, Response } from "express";
+import { storage } from "./storage";
+import { z } from "zod";
+import { 
+  insertVacancySchema, 
+  insertGalleryImageSchema, 
+  insertCsiInitiativeSchema 
+} from "@shared/schema";
+
+const router = Router();
+
+// Middleware to check if user is authenticated as admin
+const isAdmin = (req: Request, res: Response, next: Function) => {
+  if (!req.session || !req.session.user || !req.session.user.isAdmin) {
+    return res.status(401).json({ error: "Unauthorized" });
+  }
+  next();
+};
+
+// Admin login
+router.post("/login", async (req: Request, res: Response) => {
+  try {
+    const { username, password } = req.body;
+    
+    if (!username || !password) {
+      return res.status(400).json({ error: "Username and password are required" });
+    }
+    
+    const user = await storage.validateUserCredentials(username, password);
+    
+    if (!user) {
+      return res.status(401).json({ error: "Invalid credentials" });
+    }
+    
+    if (!user.isAdmin) {
+      return res.status(403).json({ error: "Access denied. Administrative privileges required." });
+    }
+    
+    // Set user in session
+    req.session.user = {
+      id: user.id,
+      username: user.username,
+      isAdmin: user.isAdmin
+    };
+    
+    res.json({ 
+      success: true, 
+      user: {
+        id: user.id,
+        username: user.username,
+        isAdmin: user.isAdmin
+      }
+    });
+  } catch (error) {
+    console.error("Login error:", error);
+    res.status(500).json({ error: "Server error occurred" });
+  }
+});
+
+// Admin logout
+router.post("/logout", (req: Request, res: Response) => {
+  req.session.destroy((err) => {
+    if (err) {
+      return res.status(500).json({ error: "Failed to logout" });
+    }
+    res.json({ success: true });
+  });
+});
+
+// Check session
+router.get("/session", (req: Request, res: Response) => {
+  if (req.session && req.session.user) {
+    return res.json({ 
+      authenticated: true, 
+      user: req.session.user 
+    });
+  }
+  res.json({ authenticated: false });
+});
+
+// ===== VACANCY ROUTES =====
+// Get all vacancies (admin can see inactive too)
+router.get("/vacancies", isAdmin, async (req: Request, res: Response) => {
+  try {
+    const vacancies = await storage.getAllVacancies(false);
+    res.json(vacancies);
+  } catch (error) {
+    console.error("Error fetching vacancies:", error);
+    res.status(500).json({ error: "Failed to fetch vacancies" });
+  }
+});
+
+// Get a single vacancy
+router.get("/vacancies/:id", isAdmin, async (req: Request, res: Response) => {
+  try {
+    const vacancy = await storage.getVacancy(parseInt(req.params.id));
+    if (!vacancy) {
+      return res.status(404).json({ error: "Vacancy not found" });
+    }
+    res.json(vacancy);
+  } catch (error) {
+    console.error("Error fetching vacancy:", error);
+    res.status(500).json({ error: "Failed to fetch vacancy" });
+  }
+});
+
+// Create a new vacancy
+router.post("/vacancies", isAdmin, async (req: Request, res: Response) => {
+  try {
+    // Validate request body
+    const vacancyData = insertVacancySchema.parse(req.body);
+    
+    const vacancy = await storage.createVacancy(vacancyData);
+    res.status(201).json(vacancy);
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      return res.status(400).json({ error: error.errors });
+    }
+    console.error("Error creating vacancy:", error);
+    res.status(500).json({ error: "Failed to create vacancy" });
+  }
+});
+
+// Update a vacancy
+router.put("/vacancies/:id", isAdmin, async (req: Request, res: Response) => {
+  try {
+    const id = parseInt(req.params.id);
+    const vacancyData = req.body;
+    
+    const updatedVacancy = await storage.updateVacancy(id, vacancyData);
+    if (!updatedVacancy) {
+      return res.status(404).json({ error: "Vacancy not found" });
+    }
+    
+    res.json(updatedVacancy);
+  } catch (error) {
+    console.error("Error updating vacancy:", error);
+    res.status(500).json({ error: "Failed to update vacancy" });
+  }
+});
+
+// Delete a vacancy
+router.delete("/vacancies/:id", isAdmin, async (req: Request, res: Response) => {
+  try {
+    const id = parseInt(req.params.id);
+    const success = await storage.deleteVacancy(id);
+    
+    if (!success) {
+      return res.status(404).json({ error: "Vacancy not found" });
+    }
+    
+    res.json({ success: true });
+  } catch (error) {
+    console.error("Error deleting vacancy:", error);
+    res.status(500).json({ error: "Failed to delete vacancy" });
+  }
+});
+
+// ===== GALLERY ROUTES =====
+// Get all gallery images (admin can see inactive too)
+router.get("/gallery", isAdmin, async (req: Request, res: Response) => {
+  try {
+    const category = req.query.category as string | undefined;
+    const images = await storage.getAllGalleryImages(category, false);
+    res.json(images);
+  } catch (error) {
+    console.error("Error fetching gallery images:", error);
+    res.status(500).json({ error: "Failed to fetch gallery images" });
+  }
+});
+
+// Get a single gallery image
+router.get("/gallery/:id", isAdmin, async (req: Request, res: Response) => {
+  try {
+    const image = await storage.getGalleryImage(parseInt(req.params.id));
+    if (!image) {
+      return res.status(404).json({ error: "Gallery image not found" });
+    }
+    res.json(image);
+  } catch (error) {
+    console.error("Error fetching gallery image:", error);
+    res.status(500).json({ error: "Failed to fetch gallery image" });
+  }
+});
+
+// Create a new gallery image
+router.post("/gallery", isAdmin, async (req: Request, res: Response) => {
+  try {
+    // Validate request body
+    const imageData = insertGalleryImageSchema.parse(req.body);
+    
+    const image = await storage.createGalleryImage(imageData);
+    res.status(201).json(image);
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      return res.status(400).json({ error: error.errors });
+    }
+    console.error("Error creating gallery image:", error);
+    res.status(500).json({ error: "Failed to create gallery image" });
+  }
+});
+
+// Update a gallery image
+router.put("/gallery/:id", isAdmin, async (req: Request, res: Response) => {
+  try {
+    const id = parseInt(req.params.id);
+    const imageData = req.body;
+    
+    const updatedImage = await storage.updateGalleryImage(id, imageData);
+    if (!updatedImage) {
+      return res.status(404).json({ error: "Gallery image not found" });
+    }
+    
+    res.json(updatedImage);
+  } catch (error) {
+    console.error("Error updating gallery image:", error);
+    res.status(500).json({ error: "Failed to update gallery image" });
+  }
+});
+
+// Delete a gallery image
+router.delete("/gallery/:id", isAdmin, async (req: Request, res: Response) => {
+  try {
+    const id = parseInt(req.params.id);
+    const success = await storage.deleteGalleryImage(id);
+    
+    if (!success) {
+      return res.status(404).json({ error: "Gallery image not found" });
+    }
+    
+    res.json({ success: true });
+  } catch (error) {
+    console.error("Error deleting gallery image:", error);
+    res.status(500).json({ error: "Failed to delete gallery image" });
+  }
+});
+
+// ===== CSI ROUTES =====
+// Get all CSI initiatives (admin can see inactive too)
+router.get("/csi", isAdmin, async (req: Request, res: Response) => {
+  try {
+    const category = req.query.category as string | undefined;
+    const initiatives = await storage.getAllCsiInitiatives(category, false);
+    res.json(initiatives);
+  } catch (error) {
+    console.error("Error fetching CSI initiatives:", error);
+    res.status(500).json({ error: "Failed to fetch CSI initiatives" });
+  }
+});
+
+// Get a single CSI initiative
+router.get("/csi/:id", isAdmin, async (req: Request, res: Response) => {
+  try {
+    const initiative = await storage.getCsiInitiative(parseInt(req.params.id));
+    if (!initiative) {
+      return res.status(404).json({ error: "CSI initiative not found" });
+    }
+    res.json(initiative);
+  } catch (error) {
+    console.error("Error fetching CSI initiative:", error);
+    res.status(500).json({ error: "Failed to fetch CSI initiative" });
+  }
+});
+
+// Create a new CSI initiative
+router.post("/csi", isAdmin, async (req: Request, res: Response) => {
+  try {
+    // Validate request body
+    const initiativeData = insertCsiInitiativeSchema.parse(req.body);
+    
+    const initiative = await storage.createCsiInitiative(initiativeData);
+    res.status(201).json(initiative);
+  } catch (error) {
+    if (error instanceof z.ZodError) {
+      return res.status(400).json({ error: error.errors });
+    }
+    console.error("Error creating CSI initiative:", error);
+    res.status(500).json({ error: "Failed to create CSI initiative" });
+  }
+});
+
+// Update a CSI initiative
+router.put("/csi/:id", isAdmin, async (req: Request, res: Response) => {
+  try {
+    const id = parseInt(req.params.id);
+    const initiativeData = req.body;
+    
+    const updatedInitiative = await storage.updateCsiInitiative(id, initiativeData);
+    if (!updatedInitiative) {
+      return res.status(404).json({ error: "CSI initiative not found" });
+    }
+    
+    res.json(updatedInitiative);
+  } catch (error) {
+    console.error("Error updating CSI initiative:", error);
+    res.status(500).json({ error: "Failed to update CSI initiative" });
+  }
+});
+
+// Delete a CSI initiative
+router.delete("/csi/:id", isAdmin, async (req: Request, res: Response) => {
+  try {
+    const id = parseInt(req.params.id);
+    const success = await storage.deleteCsiInitiative(id);
+    
+    if (!success) {
+      return res.status(404).json({ error: "CSI initiative not found" });
+    }
+    
+    res.json({ success: true });
+  } catch (error) {
+    console.error("Error deleting CSI initiative:", error);
+    res.status(500).json({ error: "Failed to delete CSI initiative" });
+  }
+});
+
+export default router;
