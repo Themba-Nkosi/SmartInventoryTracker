@@ -4,6 +4,7 @@ import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import {
   Sheet,
+  SheetClose,
   SheetContent,
   SheetHeader,
   SheetTitle,
@@ -33,7 +34,7 @@ const Header: React.FC = () => {
   }, []);
 
   const scrollToSection = (id: string) => {
-    closeMenu();
+    // No need to manually close menu anymore, SheetClose handles it
     const element = document.getElementById(id);
     if (element) {
       const y = element.getBoundingClientRect().top + window.pageYOffset - 80;
@@ -73,18 +74,38 @@ const Header: React.FC = () => {
                 <SheetTitle className="text-[#F37022]">SKS Business Solutions</SheetTitle>
               </SheetHeader>
               <nav className="flex flex-col space-y-3 font-montserrat text-sm mt-6">
-                <button onClick={() => scrollToSection('home')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Home</button>
-                <button onClick={() => scrollToSection('about')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">About Us</button>
-                <button onClick={() => scrollToSection('services')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Our Services</button>
-                <button onClick={() => scrollToSection('projects')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Projects</button>
-                <Link href="/gallery" onClick={closeMenu} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Gallery</Link>
-                <button onClick={() => scrollToSection('impact')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Our Impact</button>
-                <Link href="/csi" onClick={closeMenu} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">CSI</Link>
-                <button onClick={() => scrollToSection('clients')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Clients</button>
-                <Link href="/vacancies" onClick={closeMenu} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Careers</Link>
-                <Button onClick={() => scrollToSection('contact')} className="py-2 bg-[#F37022] hover:bg-[#F37022]/90 text-white w-full mt-4">
-                  Contact Us
-                </Button>
+                <SheetClose asChild>
+                  <button onClick={() => scrollToSection('home')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Home</button>
+                </SheetClose>
+                <SheetClose asChild>
+                  <button onClick={() => scrollToSection('about')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">About Us</button>
+                </SheetClose>
+                <SheetClose asChild>
+                  <button onClick={() => scrollToSection('services')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Our Services</button>
+                </SheetClose>
+                <SheetClose asChild>
+                  <button onClick={() => scrollToSection('projects')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Projects</button>
+                </SheetClose>
+                <SheetClose asChild>
+                  <Link href="/gallery" className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Gallery</Link>
+                </SheetClose>
+                <SheetClose asChild>
+                  <button onClick={() => scrollToSection('impact')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Our Impact</button>
+                </SheetClose>
+                <SheetClose asChild>
+                  <Link href="/csi" className="py-2 text-[#F37022] hover:text-white transition-colors text-left">CSI</Link>
+                </SheetClose>
+                <SheetClose asChild>
+                  <button onClick={() => scrollToSection('clients')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Clients</button>
+                </SheetClose>
+                <SheetClose asChild>
+                  <Link href="/vacancies" className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Careers</Link>
+                </SheetClose>
+                <SheetClose asChild>
+                  <Button onClick={() => scrollToSection('contact')} className="py-2 bg-[#F37022] hover:bg-[#F37022]/90 text-white w-full mt-4">
+                    Contact Us
+                  </Button>
+                </SheetClose>
               </nav>
             </SheetContent>
           </Sheet>
