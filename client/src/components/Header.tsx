@@ -2,19 +2,19 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'wouter';
 import { Menu, X } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import {
+  Sheet,
+  SheetContent,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from "@/components/ui/sheet";
 import sksIcon from '../assets/sksicon.png';
 
 const Header: React.FC = () => {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const toggleMenu = () => {
-    setMobileMenuOpen(!mobileMenuOpen);
-  };
-
-  const closeMenu = () => {
-    setMobileMenuOpen(false);
-  };
+  // Sheet will handle its own close functionality with SheetClose
 
   // Add scroll event listener to detect when the user scrolls
   useEffect(() => {
@@ -57,15 +57,37 @@ const Header: React.FC = () => {
         
         {/* Mobile menu button */}
         <div className="block lg:hidden">
-          <Button 
-            variant="outline"
-            size="icon"
-            onClick={toggleMenu}
-            aria-label="Toggle menu"
-            className="border-[#F37022] text-[#F37022] hover:bg-[#F37022] hover:text-white"
-          >
-            {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </Button>
+          <Sheet>
+            <SheetTrigger asChild>
+              <Button 
+                variant="outline"
+                size="icon"
+                aria-label="Toggle menu"
+                className="border-[#F37022] text-[#F37022] hover:bg-[#F37022] hover:text-white"
+              >
+                <Menu className="h-5 w-5" />
+              </Button>
+            </SheetTrigger>
+            <SheetContent className="bg-[#303030] scaffold-pattern border-l border-[#F37022]/20">
+              <SheetHeader>
+                <SheetTitle className="text-[#F37022]">SKS Business Solutions</SheetTitle>
+              </SheetHeader>
+              <nav className="flex flex-col space-y-3 font-montserrat text-sm mt-6">
+                <button onClick={() => scrollToSection('home')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Home</button>
+                <button onClick={() => scrollToSection('about')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">About Us</button>
+                <button onClick={() => scrollToSection('services')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Our Services</button>
+                <button onClick={() => scrollToSection('projects')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Projects</button>
+                <Link href="/gallery" onClick={closeMenu} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Gallery</Link>
+                <button onClick={() => scrollToSection('impact')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Our Impact</button>
+                <Link href="/csi" onClick={closeMenu} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">CSI</Link>
+                <button onClick={() => scrollToSection('clients')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Clients</button>
+                <Link href="/vacancies" onClick={closeMenu} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Careers</Link>
+                <Button onClick={() => scrollToSection('contact')} className="py-2 bg-[#F37022] hover:bg-[#F37022]/90 text-white w-full mt-4">
+                  Contact Us
+                </Button>
+              </nav>
+            </SheetContent>
+          </Sheet>
         </div>
         
         {/* Desktop navigation */}
@@ -84,26 +106,7 @@ const Header: React.FC = () => {
           </Button>
         </nav>
       </div>
-      
-      {/* Mobile navigation menu */}
-      <div className={`lg:hidden bg-[#303030] scaffold-pattern w-full shadow-md ${mobileMenuOpen ? 'block' : 'hidden'}`}>
-        <div className="container mx-auto px-4 py-3">
-          <nav className="flex flex-col space-y-3 font-montserrat text-sm">
-            <button onClick={() => scrollToSection('home')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Home</button>
-            <button onClick={() => scrollToSection('about')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">About Us</button>
-            <button onClick={() => scrollToSection('services')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Our Services</button>
-            <button onClick={() => scrollToSection('projects')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Projects</button>
-            <Link href="/gallery" onClick={closeMenu} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Gallery</Link>
-            <button onClick={() => scrollToSection('impact')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Our Impact</button>
-            <Link href="/csi" onClick={closeMenu} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">CSI</Link>
-            <button onClick={() => scrollToSection('clients')} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Clients</button>
-            <Link href="/vacancies" onClick={closeMenu} className="py-2 text-[#F37022] hover:text-white transition-colors text-left">Careers</Link>
-            <Button onClick={() => scrollToSection('contact')} className="py-2 bg-[#F37022] hover:bg-[#F37022]/90 text-white w-full">
-              Contact Us
-            </Button>
-          </nav>
-        </div>
-      </div>
+
     </header>
   );
 };
