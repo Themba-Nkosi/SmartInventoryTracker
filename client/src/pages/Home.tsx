@@ -7,6 +7,9 @@ import ImpactSection from '@/components/ImpactSection';
 import FounderSection from '@/components/FounderSection';
 import ClientsSection from '@/components/ClientsSection';
 import ContactSection from '@/components/ContactSection';
+import GallerySection from '@/components/GallerySection';
+import VacanciesSection from '@/components/VacanciesSection';
+import CSISection from '@/components/CSISection';
 import DiagonalBanner from '@/components/DiagonalBanner';
 import { Helmet } from 'react-helmet';
 
@@ -48,9 +51,12 @@ const Home: React.FC = () => {
           </p>
         </DiagonalBanner>
         <ProjectsSection />
+        <GallerySection />
         <ImpactSection />
+        <CSISection />
         <FounderSection />
         <ClientsSection />
+        <VacanciesSection />
         <ContactSection />
       </main>
     </>
