@@ -1,12 +1,5 @@
-import React, { useState } from 'react';
-import { Building, Droplet, TrafficCone, Zap, Calendar, Coins, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@/components/ui/carousel";
+import React, { useState, useEffect } from 'react';
+import { Calendar, Coins, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
 import {
@@ -18,6 +11,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { Badge } from '@/components/ui/badge';
+import { useQuery } from '@tanstack/react-query';
 
 // Enhanced Project Card Props with Gallery and Details
 interface ProjectCardProps {
@@ -44,12 +38,20 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
   const nextImage = () => {
-    setCurrentImageIndex((prev) => (prev + 1) % images.length);
+    if (images && images.length > 0) {
+      setCurrentImageIndex((prev) => (prev + 1) % images.length);
+    }
   };
 
   const prevImage = () => {
-    setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
+    if (images && images.length > 0) {
+      setCurrentImageIndex((prev) => (prev - 1 + images.length) % images.length);
+    }
   };
+
+  // Use default image if no images available or empty array
+  const defaultImage = "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80";
+  const imageList = images && images.length > 0 ? images : [defaultImage];
 
   return (
     <Dialog>
@@ -57,7 +59,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
         <div className="bg-[#303030] rounded-lg overflow-hidden shadow-lg cursor-pointer hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
           <div className="relative h-48 overflow-hidden">
             <img 
-              src={images[0]} 
+              src={imageList[0]} 
               alt={title}
               className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
             />
@@ -100,11 +102,11 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           <div className="relative">
             <div className="relative h-[300px] overflow-hidden rounded-md">
               <img 
-                src={images[currentImageIndex]} 
+                src={imageList[currentImageIndex]} 
                 alt={`${title} - Image ${currentImageIndex + 1}`}
                 className="w-full h-full object-cover"
               />
-              {images.length > 1 && (
+              {imageList.length > 1 && (
                 <>
                   <button 
                     onClick={(e) => { e.stopPropagation(); prevImage(); }} 
@@ -119,7 +121,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                     <ChevronRight className="h-4 w-4" />
                   </button>
                   <div className="absolute bottom-2 left-1/2 -translate-x-1/2 flex space-x-1">
-                    {images.map((_, idx) => (
+                    {imageList.map((_, idx) => (
                       <div 
                         key={idx} 
                         className={`w-2 h-2 rounded-full ${idx === currentImageIndex ? 'bg-[#F37022]' : 'bg-white/40'}`}
@@ -130,7 +132,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               )}
             </div>
             <div className="mt-2 flex flex-wrap gap-1">
-              {images.slice(0, 5).map((src, idx) => (
+              {imageList.slice(0, 5).map((src, idx) => (
                 <button 
                   key={idx} 
                   onClick={(e) => { e.stopPropagation(); setCurrentImageIndex(idx); }}
@@ -139,9 +141,9 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                   <img src={src} alt={`Thumbnail ${idx}`} className="w-full h-full object-cover" />
                 </button>
               ))}
-              {images.length > 5 && (
+              {imageList.length > 5 && (
                 <div className="w-12 h-12 bg-black/50 rounded flex items-center justify-center text-white text-xs">
-                  +{images.length - 5}
+                  +{imageList.length - 5}
                 </div>
               )}
             </div>
@@ -185,64 +187,73 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   );
 };
 
+// Fallback projects data
+const fallbackProjects = [
+  {
+    title: "City Center Renovation",
+    client: "Johannesburg Metropolitan Council",
+    description: "Complete renovation of the downtown administrative building, including structural repairs, electrical upgrades, and interior modernization.",
+    duration: "18 months",
+    value: "R12.5 million",
+    category: "Building Construction",
+    completion: "December 2023",
+    images: [
+      "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1531094756474-079221373175?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    ]
+  },
+  {
+    title: "Community Hospital Plumbing System",
+    client: "Provincial Health Department",
+    description: "Installation of new plumbing infrastructure across a 150-bed community hospital, ensuring compliance with latest health regulations.",
+    duration: "6 months",
+    value: "R4.2 million",
+    category: "Plumbing",
+    completion: "March 2023",
+    images: [
+      "https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1581094794329-c8112a37ff15?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    ]
+  },
+  {
+    title: "Municipal Road Maintenance Project",
+    client: "Pretoria Department of Transportation",
+    description: "Comprehensive maintenance and repair of 15km of municipal roads, including drainage systems and safety barriers.",
+    duration: "8 months",
+    value: "R7.8 million",
+    category: "Civil Maintenance",
+    completion: "August 2022",
+    images: [
+      "https://images.unsplash.com/photo-1545127398-14699f92334b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1523715655481-23f5c477fb42?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1512187849-463fdb898f21?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    ]
+  },
+  {
+    title: "Industrial Complex Electrical Systems",
+    client: "Durban Manufacturing Hub",
+    description: "Upgrade of the electrical infrastructure for a major industrial complex, featuring smart energy solutions and backup systems.",
+    duration: "12 months",
+    value: "R9.4 million",
+    category: "Electrical Maintenance",
+    completion: "May 2023",
+    images: [
+      "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
+      "https://images.unsplash.com/photo-1631072420439-d3aa6f4d4592?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+    ]
+  }
+];
+
 const ProjectsSection: React.FC = () => {
-  // Sample Projects Data with expanded information
-  const projects = [
-    {
-      title: "City Center Renovation",
-      client: "Johannesburg Metropolitan Council",
-      description: "Complete renovation of the downtown administrative building, including structural repairs, electrical upgrades, and interior modernization.",
-      duration: "18 months",
-      value: "R12.5 million",
-      category: "Building Construction",
-      completion: "December 2023",
-      images: [
-        "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1503387762-592deb58ef4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1531094756474-079221373175?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-      ]
-    },
-    {
-      title: "Community Hospital Plumbing System",
-      client: "Provincial Health Department",
-      description: "Installation of new plumbing infrastructure across a 150-bed community hospital, ensuring compliance with latest health regulations.",
-      duration: "6 months",
-      value: "R4.2 million",
-      category: "Plumbing",
-      completion: "March 2023",
-      images: [
-        "https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1581094794329-c8112a37ff15?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-      ]
-    },
-    {
-      title: "Municipal Road Maintenance Project",
-      client: "Pretoria Department of Transportation",
-      description: "Comprehensive maintenance and repair of 15km of municipal roads, including drainage systems and safety barriers.",
-      duration: "8 months",
-      value: "R7.8 million",
-      category: "Civil Maintenance",
-      completion: "August 2022",
-      images: [
-        "https://images.unsplash.com/photo-1545127398-14699f92334b?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1523715655481-23f5c477fb42?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1512187849-463fdb898f21?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-      ]
-    },
-    {
-      title: "Industrial Complex Electrical Systems",
-      client: "Durban Manufacturing Hub",
-      description: "Upgrade of the electrical infrastructure for a major industrial complex, featuring smart energy solutions and backup systems.",
-      duration: "12 months",
-      value: "R9.4 million",
-      category: "Electrical Maintenance",
-      completion: "May 2023",
-      images: [
-        "https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80",
-        "https://images.unsplash.com/photo-1631072420439-d3aa6f4d4592?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
-      ]
-    }
-  ];
+  // Fetch projects from our CMS API
+  const { data: projects, isLoading, error } = useQuery({
+    queryKey: ['/api/cms/projects'],
+    retry: 1
+  });
+
+  // If projects data is loading or there's an error, use the fallback data
+  const projectsToDisplay = projects || fallbackProjects;
 
   return (
     <section id="projects" className="py-16 md:py-24 bg-white">
@@ -252,14 +263,21 @@ const ProjectsSection: React.FC = () => {
           <p className="max-w-3xl mx-auto text-lg">Over 33 projects completed worth R30M+ across various sectors.</p>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {projects.map((project, index) => (
-            <ProjectCard 
-              key={index}
-              {...project}
-            />
-          ))}
-        </div>
+        {isLoading ? (
+          <div className="text-center py-8">
+            <div className="inline-block w-8 h-8 border-4 border-t-[#F37022] border-r-[#F37022] border-b-transparent border-l-transparent rounded-full animate-spin"></div>
+            <p className="mt-4 text-gray-600">Loading projects...</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+            {projectsToDisplay.map((project, index) => (
+              <ProjectCard 
+                key={index}
+                {...project}
+              />
+            ))}
+          </div>
+        )}
         
         <div className="mt-12 text-center">
           <Link href="/gallery">
