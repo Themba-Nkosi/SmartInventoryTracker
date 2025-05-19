@@ -69,7 +69,7 @@ const Header: React.FC = () => {
                 <Menu className="h-5 w-5" />
               </Button>
             </SheetTrigger>
-            <SheetContent className="bg-[#303030] scaffold-pattern border-l border-[#F37022]/20">
+            <SheetContent side="right" className="bg-[#303030] scaffold-pattern border-l border-[#F37022]/20 p-6">
               <SheetHeader>
                 <SheetTitle className="text-[#F37022]">SKS Business Solutions</SheetTitle>
               </SheetHeader>
