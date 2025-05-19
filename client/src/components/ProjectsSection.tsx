@@ -247,13 +247,14 @@ const fallbackProjects = [
 
 const ProjectsSection: React.FC = () => {
   // Fetch projects from our CMS API
-  const { data: projects, isLoading, error } = useQuery({
+  const { data: projects, isLoading, error } = useQuery<any[]>({
     queryKey: ['/api/cms/projects'],
     retry: 1
   });
 
   // If projects data is loading or there's an error, use the fallback data
-  const projectsToDisplay = projects || fallbackProjects;
+  // Ensure we have an array of projects
+  const projectsToDisplay = Array.isArray(projects) ? projects : fallbackProjects;
 
   return (
     <section id="projects" className="py-16 md:py-24 bg-white">
@@ -270,7 +271,7 @@ const ProjectsSection: React.FC = () => {
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-            {projectsToDisplay.map((project, index) => (
+            {projectsToDisplay.map((project: any, index: number) => (
               <ProjectCard 
                 key={index}
                 {...project}
