@@ -10,6 +10,7 @@ import ContactSection from '@/components/ContactSection';
 import GallerySection from '@/components/GallerySection';
 import VacanciesSection from '@/components/VacanciesSection';
 import CSISection from '@/components/CSISection';
+import AccreditationsSection from '@/components/AccreditationsSection';
 import DiagonalBanner from '@/components/DiagonalBanner';
 import { Helmet } from 'react-helmet';
 
@@ -37,6 +38,7 @@ const Home: React.FC = () => {
         </DiagonalBanner>
         <AboutSection />
         <ServicesSection />
+        <AccreditationsSection />
         <DiagonalBanner
           title="Our Projects"
           subtitle="Transforming visions into reality through quality craftsmanship"
