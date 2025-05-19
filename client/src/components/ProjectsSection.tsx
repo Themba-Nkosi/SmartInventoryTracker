@@ -89,7 +89,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
         </div>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-4xl bg-[#303030] text-white border-[#F37022]/20">
+      <DialogContent className="sm:max-w-4xl bg-[#303030] text-white border-[#F37022]/20 max-h-[90vh] overflow-y-auto">
         <DialogHeader>
           <DialogTitle className="text-2xl text-[#F37022]">{title}</DialogTitle>
           <DialogDescription className="text-white/70">
