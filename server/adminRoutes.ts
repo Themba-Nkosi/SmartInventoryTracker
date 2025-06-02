@@ -11,6 +11,13 @@ const router = Router();
 
 // Middleware to check if user is authenticated as admin
 const isAdmin = (req: Request, res: Response, next: Function) => {
+  console.log("Session check:", {
+    hasSession: !!req.session,
+    hasUser: !!req.session?.user,
+    isAdmin: req.session?.user?.isAdmin,
+    sessionId: req.sessionID
+  });
+  
   if (!req.session || !req.session.user || !req.session.user.isAdmin) {
     return res.status(401).json({ error: "Unauthorized" });
   }
@@ -43,13 +50,21 @@ router.post("/login", async (req: Request, res: Response) => {
       isAdmin: user.isAdmin
     };
     
-    res.json({ 
-      success: true, 
-      user: {
-        id: user.id,
-        username: user.username,
-        isAdmin: user.isAdmin
+    // Force session save
+    req.session.save((err) => {
+      if (err) {
+        console.error("Session save error:", err);
+        return res.status(500).json({ error: "Session save failed" });
       }
+      
+      res.json({ 
+        success: true, 
+        user: {
+          id: user.id,
+          username: user.username,
+          isAdmin: user.isAdmin
+        }
+      });
     });
   } catch (error) {
     console.error("Login error:", error);
