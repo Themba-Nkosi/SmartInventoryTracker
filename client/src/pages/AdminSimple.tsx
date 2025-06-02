@@ -219,11 +219,9 @@ const VacanciesManagement: React.FC = () => {
 
   // Query to fetch vacancies
   const { data: vacancies, isLoading, refetch } = useQuery({
-    queryKey: ['/api/admin/vacancies'],
+    queryKey: ['/api/vacancies'],
     queryFn: async () => {
-      const response = await fetch('/api/admin/vacancies', {
-        credentials: 'include'
-      });
+      const response = await fetch('/api/vacancies');
       if (!response.ok) throw new Error('Failed to fetch vacancies');
       return response.json();
     },
@@ -232,11 +230,10 @@ const VacanciesManagement: React.FC = () => {
   // Add vacancy
   const addVacancy = async (data: any) => {
     try {
-      const response = await fetch('/api/admin/vacancies', {
+      const response = await fetch('/api/vacancies', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
-        credentials: 'include'
       });
       if (!response.ok) throw new Error('Failed to add vacancy');
       toast({ title: "Success", description: "Vacancy added successfully" });
@@ -250,11 +247,10 @@ const VacanciesManagement: React.FC = () => {
   // Update vacancy
   const updateVacancy = async (id: number, data: any) => {
     try {
-      const response = await fetch(`/api/admin/vacancies/${id}`, {
+      const response = await fetch(`/api/vacancies/${id}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
-        credentials: 'include'
       });
       if (!response.ok) throw new Error('Failed to update vacancy');
       toast({ title: "Success", description: "Vacancy updated successfully" });
@@ -268,9 +264,8 @@ const VacanciesManagement: React.FC = () => {
   // Delete vacancy
   const deleteVacancy = async (id: number) => {
     try {
-      const response = await fetch(`/api/admin/vacancies/${id}`, {
+      const response = await fetch(`/api/vacancies/${id}`, {
         method: 'DELETE',
-        credentials: 'include'
       });
       if (!response.ok) throw new Error('Failed to delete vacancy');
       toast({ title: "Success", description: "Vacancy deleted successfully" });
@@ -372,35 +367,6 @@ const VacanciesManagement: React.FC = () => {
 
 // Main admin panel
 const AdminPanelSimple: React.FC = () => {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
-
-  React.useEffect(() => {
-    // Check if user is already logged in
-    fetch('/api/admin/session', {
-      credentials: 'include'
-    })
-      .then(res => res.json())
-      .then(data => {
-        setIsAuthenticated(data.authenticated);
-        setIsLoading(false);
-      })
-      .catch(() => {
-        setIsLoading(false);
-      });
-  }, []);
-
-  if (isLoading) {
-    return (
-      <div className="min-h-screen bg-gray-50 flex items-center justify-center">
-        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#F37022]"></div>
-      </div>
-    );
-  }
-
-  if (!isAuthenticated) {
-    return <AdminLogin onLogin={() => setIsAuthenticated(true)} />;
-  }
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -410,16 +376,7 @@ const AdminPanelSimple: React.FC = () => {
       
       <div className="container mx-auto px-4 py-8">
         <div className="flex justify-between items-center mb-8">
-          <h1 className="text-3xl font-bold text-[#303030]">Admin Panel</h1>
-          <Button 
-            variant="outline"
-            onClick={() => {
-              fetch('/api/admin/logout', { method: 'POST' })
-                .then(() => setIsAuthenticated(false));
-            }}
-          >
-            Logout
-          </Button>
+          <h1 className="text-3xl font-bold text-[#303030]">Job Vacancy Manager</h1>
         </div>
 
         <Tabs defaultValue="vacancies" className="w-full">

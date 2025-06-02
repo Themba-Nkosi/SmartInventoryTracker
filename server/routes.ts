@@ -7,6 +7,7 @@ import { sessionMiddleware } from "./sessionConfig";
 import adminRoutes from "./adminRoutes";
 import publicApiRoutes from "./publicApiRoutes";
 import notionRoutes from "./notionRoutes";
+import vacancyRoutes from "./vacancyRoutes";
 import path from "path";
 import { findDatabaseByTitle, getProjects, getVacancies } from "./notion";
 
@@ -32,6 +33,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   app.use('/api/admin', adminRoutes);
   app.use('/api/public', publicApiRoutes);
   app.use('/api/notion', notionRoutes);
+  app.use('/api/vacancies', vacancyRoutes);
   
   // Run Notion setup - this route is used to initialize the CMS
   app.get('/api/setup-notion', async (req: Request, res: Response) => {
