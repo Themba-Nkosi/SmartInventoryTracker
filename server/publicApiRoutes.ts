@@ -1,14 +1,35 @@
 import { Router, Request, Response } from "express";
 import { storage } from "./storage";
+import fs from "fs";
+import path from "path";
 
 const router = Router();
+
+// Path to the vacancies JSON file
+const VACANCIES_FILE = path.join(process.cwd(), 'data', 'vacancies.json');
+
+// Helper function to read vacancies from file
+function readVacancies() {
+  try {
+    if (!fs.existsSync(VACANCIES_FILE)) {
+      return [];
+    }
+    const data = fs.readFileSync(VACANCIES_FILE, 'utf8');
+    return JSON.parse(data);
+  } catch (error) {
+    console.error('Error reading vacancies file:', error);
+    return [];
+  }
+}
 
 // ===== PUBLIC VACANCY ROUTES =====
 // Get all active vacancies
 router.get("/vacancies", async (req: Request, res: Response) => {
   try {
-    const vacancies = await storage.getAllVacancies(true); // true for active only
-    res.json(vacancies);
+    const allVacancies = readVacancies();
+    // Filter to only active vacancies
+    const activeVacancies = allVacancies.filter((vacancy: any) => vacancy.isActive === true);
+    res.json(activeVacancies);
   } catch (error) {
     console.error("Error fetching vacancies:", error);
     res.status(500).json({ error: "Failed to fetch vacancies" });
@@ -18,8 +39,9 @@ router.get("/vacancies", async (req: Request, res: Response) => {
 // Get a single vacancy (only if active)
 router.get("/vacancies/:id", async (req: Request, res: Response) => {
   try {
-    const vacancy = await storage.getVacancy(parseInt(req.params.id));
-    if (!vacancy || !vacancy.active) {
+    const allVacancies = readVacancies();
+    const vacancy = allVacancies.find((v: any) => v.id === parseInt(req.params.id));
+    if (!vacancy || !vacancy.isActive) {
       return res.status(404).json({ error: "Vacancy not found" });
     }
     res.json(vacancy);
