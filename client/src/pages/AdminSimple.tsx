@@ -27,6 +27,7 @@ const AdminLogin: React.FC<{ onLogin: () => void }> = ({ onLogin }) => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username, password }),
+        credentials: 'include'
       });
 
       if (response.ok) {
@@ -220,7 +221,9 @@ const VacanciesManagement: React.FC = () => {
   const { data: vacancies, isLoading, refetch } = useQuery({
     queryKey: ['/api/admin/vacancies'],
     queryFn: async () => {
-      const response = await fetch('/api/admin/vacancies');
+      const response = await fetch('/api/admin/vacancies', {
+        credentials: 'include'
+      });
       if (!response.ok) throw new Error('Failed to fetch vacancies');
       return response.json();
     },
@@ -233,6 +236,7 @@ const VacanciesManagement: React.FC = () => {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
+        credentials: 'include'
       });
       if (!response.ok) throw new Error('Failed to add vacancy');
       toast({ title: "Success", description: "Vacancy added successfully" });
@@ -250,6 +254,7 @@ const VacanciesManagement: React.FC = () => {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(data),
+        credentials: 'include'
       });
       if (!response.ok) throw new Error('Failed to update vacancy');
       toast({ title: "Success", description: "Vacancy updated successfully" });
@@ -265,6 +270,7 @@ const VacanciesManagement: React.FC = () => {
     try {
       const response = await fetch(`/api/admin/vacancies/${id}`, {
         method: 'DELETE',
+        credentials: 'include'
       });
       if (!response.ok) throw new Error('Failed to delete vacancy');
       toast({ title: "Success", description: "Vacancy deleted successfully" });
@@ -371,7 +377,9 @@ const AdminPanelSimple: React.FC = () => {
 
   React.useEffect(() => {
     // Check if user is already logged in
-    fetch('/api/admin/session')
+    fetch('/api/admin/session', {
+      credentials: 'include'
+    })
       .then(res => res.json())
       .then(data => {
         setIsAuthenticated(data.authenticated);

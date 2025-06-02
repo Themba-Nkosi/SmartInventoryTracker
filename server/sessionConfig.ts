@@ -29,6 +29,7 @@ export const sessionMiddleware = session({
   cookie: {
     maxAge: 24 * 60 * 60 * 1000, // 24 hours
     httpOnly: true,
-    secure: process.env.NODE_ENV === 'production'
+    secure: false, // Set to false for development to ensure cookies work
+    sameSite: 'lax' // Allow cookies to be sent with cross-site requests
   }
 });
