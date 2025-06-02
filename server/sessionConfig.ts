@@ -19,7 +19,7 @@ declare module 'express-session' {
 export const sessionMiddleware = session({
   store: new PgSession({
     pool,
-    tableName: 'session',
+    tableName: 'sessions',
     createTableIfMissing: true
   }),
   name: 'sks.sid',
