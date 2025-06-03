@@ -16,15 +16,14 @@ import goldFieldsLogo from "@assets/Gold_Fields_logo.svg.png";
 import nwuLogo from "@assets/SAGEA_affiliate-logos28-1536x828.png";
 
 interface ClientLogoProps {
-  name: string;
   logo: string;
   alt: string;
 }
 
-const ClientLogo: React.FC<ClientLogoProps> = ({ name, logo, alt }) => {
+const ClientLogo: React.FC<ClientLogoProps> = ({ logo, alt }) => {
   return (
-    <div className="flex-shrink-0 text-center">
-      <div className="bg-white p-6 rounded-lg shadow-md min-w-[200px] h-32 flex items-center justify-center">
+    <div className="flex-shrink-0">
+      <div className="bg-white p-4 rounded-lg shadow-md w-48 h-28 flex items-center justify-center mx-4">
         <img 
           src={logo} 
           alt={alt}
@@ -36,35 +35,20 @@ const ClientLogo: React.FC<ClientLogoProps> = ({ name, logo, alt }) => {
 };
 
 const ClientsSection: React.FC = () => {
-  const sliderRef = useRef<HTMLDivElement>(null);
-  
-  useEffect(() => {
-    if (!sliderRef.current) return;
-    
-    // Clone the items for infinite scroll effect
-    const sliderTrack = sliderRef.current;
-    const items = Array.from(sliderTrack.children);
-    
-    items.forEach(item => {
-      const clone = item.cloneNode(true);
-      sliderTrack.appendChild(clone);
-    });
-  }, []);
-  
   const clients = [
-    { name: "PRASA", logo: prasaLogo, alt: "Passenger Rail Agency of South Africa" },
-    { name: "Rand Water", logo: randWaterLogo, alt: "Rand Water" },
-    { name: "Telkom", logo: telkomLogo, alt: "Telkom South Africa" },
-    { name: "Eskom", logo: eskomLogo, alt: "Eskom Holdings SOC Ltd" },
-    { name: "AfriSam", logo: afrisamLogo, alt: "AfriSam" },
-    { name: "Airports Company SA", logo: airportsLogo, alt: "Airports Company South Africa" },
-    { name: "City of Johannesburg", logo: joburgLogo, alt: "City of Johannesburg" },
-    { name: "City of Ekurhuleni", logo: ekurhuleniLogo, alt: "City of Ekurhuleni" },
-    { name: "Gauteng Province", logo: gautengLogo, alt: "Gauteng Provincial Government" },
-    { name: "Department of Health", logo: healthLogo, alt: "Department of Health SA" },
-    { name: "Growthpoint Properties", logo: growthpointLogo, alt: "Growthpoint Properties" },
-    { name: "Gold Fields", logo: goldFieldsLogo, alt: "Gold Fields Limited" },
-    { name: "North-West University", logo: nwuLogo, alt: "North-West University" }
+    { logo: prasaLogo, alt: "Passenger Rail Agency of South Africa" },
+    { logo: randWaterLogo, alt: "Rand Water" },
+    { logo: telkomLogo, alt: "Telkom South Africa" },
+    { logo: eskomLogo, alt: "Eskom Holdings SOC Ltd" },
+    { logo: afrisamLogo, alt: "AfriSam" },
+    { logo: airportsLogo, alt: "Airports Company South Africa" },
+    { logo: joburgLogo, alt: "City of Johannesburg" },
+    { logo: ekurhuleniLogo, alt: "City of Ekurhuleni" },
+    { logo: gautengLogo, alt: "Gauteng Provincial Government" },
+    { logo: healthLogo, alt: "Department of Health SA" },
+    { logo: growthpointLogo, alt: "Growthpoint Properties" },
+    { logo: goldFieldsLogo, alt: "Gold Fields Limited" },
+    { logo: nwuLogo, alt: "North-West University" }
   ];
 
   return (
@@ -75,11 +59,18 @@ const ClientsSection: React.FC = () => {
           <p className="max-w-3xl mx-auto text-lg">Trusted by leading organizations across South Africa.</p>
         </div>
         
-        <div className="client-slider relative overflow-hidden py-10">
-          <div ref={sliderRef} className="flex space-x-16 items-center client-slider-track">
-            {clients.map((client, index) => (
-              <ClientLogo key={index} name={client.name} logo={client.logo} alt={client.alt} />
-            ))}
+        <div className="relative overflow-hidden">
+          <div className="logos-scroll-container">
+            <div className="logos-scroll">
+              {clients.map((client, index) => (
+                <ClientLogo key={index} logo={client.logo} alt={client.alt} />
+              ))}
+            </div>
+            <div className="logos-scroll">
+              {clients.map((client, index) => (
+                <ClientLogo key={`duplicate-${index}`} logo={client.logo} alt={client.alt} />
+              ))}
+            </div>
           </div>
         </div>
       </div>
