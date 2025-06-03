@@ -1,5 +1,6 @@
 import React from 'react';
 import { Heart, Handshake, Zap } from 'lucide-react';
+import aboutImage from "@assets/Untitled-6.jpg";
 
 const AboutSection: React.FC = () => {
   return (
@@ -13,8 +14,8 @@ const AboutSection: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
           <div>
             <img 
-              src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" 
-              alt="SKS team meeting" 
+              src={aboutImage} 
+              alt="SKS Business Solutions - About Us" 
               className="rounded-lg shadow-lg w-full h-auto"
             />
           </div>
