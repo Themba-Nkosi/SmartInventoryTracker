@@ -82,18 +82,6 @@ const VacanciesPage: React.FC = () => {
             <p className="text-gray-600 mb-6">
               We don't have any open positions at the moment, but we're always looking for talented individuals to join our team.
             </p>
-            <div className="bg-white rounded-lg shadow-sm p-6 max-w-md mx-auto">
-              <h3 className="text-lg font-semibold text-[#303030] mb-4">Get Job Alerts</h3>
-              <p className="text-sm text-gray-600 mb-4">
-                Be the first to know when new opportunities become available
-              </p>
-              <div className="space-y-3">
-                <Input placeholder="Your Email Address" />
-                <Button className="w-full bg-[#F37022] hover:bg-[#F37022]/90 text-white">
-                  Subscribe to Alerts
-                </Button>
-              </div>
-            </div>
           </div>
         </div>
       </main>

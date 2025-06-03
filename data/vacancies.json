@@ -1,14 +1,1 @@
-[
-  {
-    "id": 1,
-    "title": "Developer",
-    "description": "Tes",
-    "location": "Remote",
-    "type": "Test",
-    "salary": "Test",
-    "requirements": "Test",
-    "isActive": true,
-    "createdAt": "2025-06-02T14:55:45.479Z",
-    "updatedAt": "2025-06-02T14:55:45.479Z"
-  }
-]
+[]
