@@ -8,6 +8,10 @@ const HeroSection: React.FC = () => {
   
   const slides = [
     {
+      image: "https://images.unsplash.com/photo-1531834685032-c34bf0d84c77?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1920&q=80",
+      alt: "Professional construction site with modern equipment"
+    },
+    {
       image: image1,
       alt: "Construction project with colorful containers and steel framework"
     },
