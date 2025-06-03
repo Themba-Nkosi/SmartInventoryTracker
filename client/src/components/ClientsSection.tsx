@@ -1,14 +1,35 @@
 import React, { useEffect, useRef } from 'react';
 
+// Import client logos
+import prasaLogo from "@assets/Prasa_logo.svg.png";
+import randWaterLogo from "@assets/Rand_Water_logo.svg.png";
+import telkomLogo from "@assets/telkom-logo.webp";
+import eskomLogo from "@assets/eskom-logo_orig.png";
+import afrisamLogo from "@assets/Afrisam_Horizontal-Logo-and-POL-2020-1024x478.jpg";
+import airportsLogo from "@assets/logo.png";
+import joburgLogo from "@assets/1.png";
+import ekurhuleniLogo from "@assets/0000908707_resized_ekurhuleni1022x575.jpg";
+import gautengLogo from "@assets/thumb_3_infrastructure_development.png";
+import healthLogo from "@assets/download.jpg";
+import growthpointLogo from "@assets/growthpoint_logo-300x300.jpg";
+import goldFieldsLogo from "@assets/Gold_Fields_logo.svg.png";
+import nwuLogo from "@assets/SAGEA_affiliate-logos28-1536x828.png";
+
 interface ClientLogoProps {
   name: string;
+  logo: string;
+  alt: string;
 }
 
-const ClientLogo: React.FC<ClientLogoProps> = ({ name }) => {
+const ClientLogo: React.FC<ClientLogoProps> = ({ name, logo, alt }) => {
   return (
     <div className="flex-shrink-0 text-center">
-      <div className="bg-white p-8 rounded-lg shadow-md min-w-[200px] h-24 flex items-center justify-center">
-        <span className="text-xl font-bold text-[#1A1A1A] opacity-70">{name}</span>
+      <div className="bg-white p-6 rounded-lg shadow-md min-w-[200px] h-32 flex items-center justify-center">
+        <img 
+          src={logo} 
+          alt={alt}
+          className="max-w-full max-h-full object-contain"
+        />
       </div>
     </div>
   );
@@ -31,7 +52,19 @@ const ClientsSection: React.FC = () => {
   }, []);
   
   const clients = [
-    "AfriSam", "Eskom", "Telkom", "Prasa", "City of Joburg", "Growthpoint"
+    { name: "PRASA", logo: prasaLogo, alt: "Passenger Rail Agency of South Africa" },
+    { name: "Rand Water", logo: randWaterLogo, alt: "Rand Water" },
+    { name: "Telkom", logo: telkomLogo, alt: "Telkom South Africa" },
+    { name: "Eskom", logo: eskomLogo, alt: "Eskom Holdings SOC Ltd" },
+    { name: "AfriSam", logo: afrisamLogo, alt: "AfriSam" },
+    { name: "Airports Company SA", logo: airportsLogo, alt: "Airports Company South Africa" },
+    { name: "City of Johannesburg", logo: joburgLogo, alt: "City of Johannesburg" },
+    { name: "City of Ekurhuleni", logo: ekurhuleniLogo, alt: "City of Ekurhuleni" },
+    { name: "Gauteng Province", logo: gautengLogo, alt: "Gauteng Provincial Government" },
+    { name: "Department of Health", logo: healthLogo, alt: "Department of Health SA" },
+    { name: "Growthpoint Properties", logo: growthpointLogo, alt: "Growthpoint Properties" },
+    { name: "Gold Fields", logo: goldFieldsLogo, alt: "Gold Fields Limited" },
+    { name: "North-West University", logo: nwuLogo, alt: "North-West University" }
   ];
 
   return (
@@ -45,7 +78,7 @@ const ClientsSection: React.FC = () => {
         <div className="client-slider relative overflow-hidden py-10">
           <div ref={sliderRef} className="flex space-x-16 items-center client-slider-track">
             {clients.map((client, index) => (
-              <ClientLogo key={index} name={client} />
+              <ClientLogo key={index} name={client.name} logo={client.logo} alt={client.alt} />
             ))}
           </div>
         </div>
