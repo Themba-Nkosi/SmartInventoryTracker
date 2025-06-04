@@ -1,0 +1,35 @@
+[
+  {
+    "id": 1,
+    "title": "De-densification of Hostels and Informal Settlements",
+    "client": "Johannesburg Social Housing Company (JOSHCO)",
+    "description": "Appointment of a contractor for the de-densification of hostels and informal settlements at 2077 Roosevelt Street, Alexandra (Region E).",
+    "duration": "24 months",
+    "value": "R 193,048,253.82",
+    "category": "Infrastructure",
+    "images": ["https://images.unsplash.com/photo-1590736969955-71cc94901144?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80"],
+    "completion": "Awarded"
+  },
+  {
+    "id": 2,
+    "title": "Revitalisation of Phase 1 Residential Units – Abel Street",
+    "client": "Johannesburg Social Housing Company (JOSHCO)",
+    "description": "Appointment of a contractor to refurbish and upgrade residential units in Phase 1 at Abel Street, Berea. Reference: RRQ/ABEL/003/2023",
+    "duration": "18 months",
+    "value": "R 16,864,574.26",
+    "category": "Residential",
+    "images": ["https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80"],
+    "completion": "Awarded"
+  },
+  {
+    "id": 3,
+    "title": "SAFE Batch 05 – Sanitation Facilities Construction (KZN Cluster 30)",
+    "client": "The Mvula Trust (on behalf of Department of Basic Education)",
+    "description": "Construction of sanitation infrastructure at Phembukuthula Primary School and Thakazela Primary School in KwaZulu-Natal under the SAFE initiative.",
+    "duration": "12 months",
+    "value": "R 15,938,405.93",
+    "category": "Education",
+    "images": ["https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80"],
+    "completion": "Awarded"
+  }
+]

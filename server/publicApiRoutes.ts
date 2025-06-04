@@ -5,8 +5,9 @@ import path from "path";
 
 const router = Router();
 
-// Path to the vacancies JSON file
+// Path to the data JSON files
 const VACANCIES_FILE = path.join(process.cwd(), 'data', 'vacancies.json');
+const PROJECTS_FILE = path.join(process.cwd(), 'data', 'projects.json');
 
 // Helper function to read vacancies from file
 function readVacancies() {
@@ -18,6 +19,20 @@ function readVacancies() {
     return JSON.parse(data);
   } catch (error) {
     console.error('Error reading vacancies file:', error);
+    return [];
+  }
+}
+
+// Helper function to read projects from file
+function readProjects() {
+  try {
+    if (!fs.existsSync(PROJECTS_FILE)) {
+      return [];
+    }
+    const data = fs.readFileSync(PROJECTS_FILE, 'utf8');
+    return JSON.parse(data);
+  } catch (error) {
+    console.error('Error reading projects file:', error);
     return [];
   }
 }
@@ -48,6 +63,33 @@ router.get("/vacancies/:id", async (req: Request, res: Response) => {
   } catch (error) {
     console.error("Error fetching vacancy:", error);
     res.status(500).json({ error: "Failed to fetch vacancy" });
+  }
+});
+
+// ===== PUBLIC PROJECTS ROUTES =====
+// Get all projects
+router.get("/projects", async (req: Request, res: Response) => {
+  try {
+    const projects = readProjects();
+    res.json(projects);
+  } catch (error) {
+    console.error("Error fetching projects:", error);
+    res.status(500).json({ error: "Failed to fetch projects" });
+  }
+});
+
+// Get a single project
+router.get("/projects/:id", async (req: Request, res: Response) => {
+  try {
+    const projects = readProjects();
+    const project = projects.find((p: any) => p.id === parseInt(req.params.id));
+    if (!project) {
+      return res.status(404).json({ error: "Project not found" });
+    }
+    res.json(project);
+  } catch (error) {
+    console.error("Error fetching project:", error);
+    res.status(500).json({ error: "Failed to fetch project" });
   }
 });
 
