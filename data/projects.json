@@ -7,7 +7,7 @@
     "duration": "24 months",
     "value": "R 193,048,253.82",
     "category": "Infrastructure",
-    "images": ["https://images.unsplash.com/photo-1590736969955-71cc94901144?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80"],
+    "images": ["square_jos.jpg"],
     "completion": "Awarded"
   },
   {
@@ -18,7 +18,7 @@
     "duration": "18 months",
     "value": "R 16,864,574.26",
     "category": "Residential",
-    "images": ["https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80"],
+    "images": ["square_jos.jpg"],
     "completion": "Awarded"
   },
   {
@@ -29,7 +29,7 @@
     "duration": "12 months",
     "value": "R 15,938,405.93",
     "category": "Education",
-    "images": ["https://images.unsplash.com/photo-1580587771525-78b9dba3b914?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80"],
+    "images": ["mvulatrust-logo.b2a2681b.png"],
     "completion": "Awarded"
   }
 ]

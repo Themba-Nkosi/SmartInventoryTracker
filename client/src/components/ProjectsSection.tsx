@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Calendar, Coins, ExternalLink, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
+import joshcoLogo from "@assets/square_jos.jpg";
+import mvulaLogo from "@assets/mvulatrust-logo.b2a2681b.png";
 import {
   Dialog,
   DialogContent,
@@ -49,19 +51,24 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
     }
   };
 
-  // Use default image if no images available or empty array
-  const defaultImage = "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80";
-  const imageList = images && images.length > 0 ? images : [defaultImage];
+  // Map image names to imported logos
+  const getClientLogo = (imageName: string) => {
+    if (imageName === "square_jos.jpg") return joshcoLogo;
+    if (imageName === "mvulatrust-logo.b2a2681b.png") return mvulaLogo;
+    return imageName; // fallback to original if not found
+  };
+
+  const imageList = images && images.length > 0 ? images.map(getClientLogo) : [joshcoLogo];
 
   return (
     <Dialog>
       <DialogTrigger asChild>
         <div className="bg-[#303030] rounded-lg overflow-hidden shadow-lg cursor-pointer hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
-          <div className="relative h-48 overflow-hidden">
+          <div className="relative h-48 overflow-hidden bg-white flex items-center justify-center p-6">
             <img 
               src={imageList[0]} 
-              alt={title}
-              className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+              alt={`${client} logo`}
+              className="max-w-full max-h-full object-contain"
             />
             <div className="absolute top-2 right-2">
               <Badge variant="outline" className="bg-[#F37022]/80 text-white border-none">
@@ -279,14 +286,6 @@ const ProjectsSection: React.FC = () => {
             ))}
           </div>
         )}
-        
-        <div className="mt-12 text-center">
-          <Link href="/gallery">
-            <Button className="bg-[#F37022] hover:bg-[#F37022]/90 text-white">
-              View All Projects
-            </Button>
-          </Link>
-        </div>
       </div>
     </section>
   );
