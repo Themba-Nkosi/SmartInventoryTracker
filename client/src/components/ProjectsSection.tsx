@@ -4,6 +4,7 @@ import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
 import joshcoLogo from "@assets/square_jos.jpg";
 import mvulaLogo from "@assets/mvulatrust-logo.b2a2681b.png";
+import sksLogo from "@assets/PNG GREY.png";
 import {
   Dialog,
   DialogContent,
@@ -55,7 +56,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   const getClientLogo = (imageName: string) => {
     if (imageName === "square_jos.jpg") return joshcoLogo;
     if (imageName === "mvulatrust-logo.b2a2681b.png") return mvulaLogo;
-    return imageName; // fallback to original if not found
+    // For now, use SKS logo as default for all other projects
+    return joshcoLogo; // default to available logo
   };
 
   const imageList = images && images.length > 0 ? images.map(getClientLogo) : [joshcoLogo];
@@ -268,7 +270,7 @@ const ProjectsSection: React.FC = () => {
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-4">Project <span className="text-[#F37022]">Experience</span></h2>
-          <p className="max-w-3xl mx-auto text-lg">Over 33 projects completed worth R30M+ across various sectors.</p>
+          <p className="max-w-3xl mx-auto text-lg">Over 50 projects completed worth R300M+ across healthcare, infrastructure, education, and municipal sectors.</p>
         </div>
         
         {isLoading ? (
