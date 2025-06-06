@@ -56,8 +56,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   const getClientLogo = (imageName: string) => {
     if (imageName === "square_jos.jpg") return joshcoLogo;
     if (imageName === "mvulatrust-logo.b2a2681b.png") return mvulaLogo;
-    // For now, use SKS logo as default for all other projects
-    return joshcoLogo; // default to available logo
+    if (imageName === "PNG GREY.png") return sksLogo;
+    return sksLogo; // default to SKS logo for all projects
   };
 
   const imageList = images && images.length > 0 ? images.map(getClientLogo) : [joshcoLogo];
