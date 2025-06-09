@@ -117,8 +117,8 @@ const ImpactSection: React.FC = () => {
           
           <div>
             <img 
-              src="https://images.unsplash.com/photo-1512187849-463fdb898f21?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80" 
-              alt="Community Impact" 
+              src="/attached_assets/SKS BISINESS PROFILE _Page_10_1749476185110.jpg" 
+              alt="SKS Township and Rural Revitalisation Projects" 
               className="rounded-lg shadow-lg w-full h-auto"
             />
           </div>
