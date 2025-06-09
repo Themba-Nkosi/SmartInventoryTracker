@@ -48,57 +48,17 @@ const CSISection: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
-          {csiInitiatives.map((initiative) => (
-            <Card key={initiative.id} className="overflow-hidden hover:shadow-lg transition-shadow">
-              <div className="h-48 overflow-hidden">
-                <img 
-                  src={initiative.image} 
-                  alt={initiative.title}
-                  className="w-full h-full object-cover transition-transform hover:scale-105 duration-500"
-                />
-              </div>
-              <CardHeader>
-                <CardTitle className="text-xl text-[#303030]">{initiative.title}</CardTitle>
-                <CardDescription>{initiative.description}</CardDescription>
-              </CardHeader>
-              <CardFooter>
-                <Button variant="outline" className="border-[#F37022] text-[#F37022] hover:bg-[#F37022] hover:text-white w-full">
-                  Learn More
-                </Button>
-              </CardFooter>
-            </Card>
-          ))}
-        </div>
-
-        <div className="max-w-3xl mx-auto bg-gray-50 p-8 rounded-lg">
-          <h3 className="text-2xl font-bold text-[#303030] mb-4 font-montserrat">Our Impact</h3>
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-6">
-            <div className="text-center">
-              <div className="text-4xl font-bold text-[#F37022]">10+</div>
-              <div className="text-gray-600 mt-2">Community Projects</div>
+        <div className="max-w-2xl mx-auto text-center">
+          <div className="bg-gray-50 p-16 rounded-lg border-2 border-dashed border-gray-300">
+            <div className="text-6xl text-[#F37022] mb-6">
+              <FaHandsHelping className="mx-auto" />
             </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-[#F37022]">500+</div>
-              <div className="text-gray-600 mt-2">People Impacted</div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-[#F37022]">5M+</div>
-              <div className="text-gray-600 mt-2">Investment (ZAR)</div>
-            </div>
+            <h3 className="text-3xl font-bold text-[#303030] mb-4 font-montserrat">Coming Soon</h3>
+            <p className="text-lg text-gray-600">
+              We're working on showcasing our Corporate Social Investment initiatives. 
+              Stay tuned for updates on our community impact projects.
+            </p>
           </div>
-          <p className="text-gray-600 text-center">
-            We're committed to making a meaningful difference in our communities through sustainable development initiatives.
-          </p>
-        </div>
-
-        <div className="text-center mt-12">
-          <Link href="/csi">
-            <Button className="bg-[#F37022] hover:bg-[#F37022]/90 text-white">
-              <FaHandsHelping className="mr-2 h-4 w-4" />
-              Explore Our CSI Initiatives
-            </Button>
-          </Link>
         </div>
       </div>
     </section>
