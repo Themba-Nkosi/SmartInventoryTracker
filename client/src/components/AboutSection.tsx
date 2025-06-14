@@ -36,7 +36,7 @@ const AboutSection: React.FC = () => {
                   </div>
                   <div className="w-px h-12 bg-[#F37022]/30"></div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold">100+</div>
+                    <div className="text-2xl font-bold">50+</div>
                     <div>Happy Clients</div>
                   </div>
                 </div>
