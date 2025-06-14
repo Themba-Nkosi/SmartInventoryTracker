@@ -1,6 +1,8 @@
 import { Router, Request, Response } from "express";
 import { storage } from "./storage";
 import { z } from "zod";
+import fs from "fs";
+import path from "path";
 import { 
   insertVacancySchema, 
   insertGalleryImageSchema, 
@@ -370,8 +372,6 @@ router.delete("/csi/:id", isAdmin, async (req: Request, res: Response) => {
 router.get("/projects", isAdmin, async (req: Request, res: Response) => {
   try {
     // For now, read from the JSON file since we don't have project database storage yet
-    const fs = require('fs');
-    const path = require('path');
     const projectsPath = path.join(process.cwd(), 'data', 'projects.json');
     
     if (fs.existsSync(projectsPath)) {
@@ -390,8 +390,6 @@ router.get("/projects", isAdmin, async (req: Request, res: Response) => {
 // Get a single project
 router.get("/projects/:id", isAdmin, async (req: Request, res: Response) => {
   try {
-    const fs = require('fs');
-    const path = require('path');
     const projectsPath = path.join(process.cwd(), 'data', 'projects.json');
     
     if (fs.existsSync(projectsPath)) {
