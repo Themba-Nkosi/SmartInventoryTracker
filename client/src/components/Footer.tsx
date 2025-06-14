@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, useLocation } from 'wouter';
 import { Facebook, Linkedin, Twitter, Instagram } from 'lucide-react';
 import verticalLogo from '../assets/VERTICAL ORANGE.png';
+import welitLogo from '@assets/ChatGPT Image Jun 14, 2025, 05_52_35 PM_1749916469733.png';
 
 const Footer: React.FC = () => {
   const [location, setLocation] = useLocation();
@@ -121,17 +122,24 @@ const Footer: React.FC = () => {
             </div>
           </div>
           <div className="text-center">
-            <p className="text-sm opacity-70">
-              Website created by{' '}
-              <a 
-                href="https://www.welit.co.za" 
-                target="_blank" 
-                rel="noopener noreferrer"
-                className="text-[#F37022] hover:text-white transition-colors font-medium"
-              >
-                WELIT - We Live in Technology
-              </a>
-            </p>
+            <div className="flex items-center justify-center gap-3 mb-2">
+              <img 
+                src={welitLogo} 
+                alt="WELIT Logo" 
+                className="h-8 w-8"
+              />
+              <p className="text-sm opacity-70">
+                Website created by{' '}
+                <a 
+                  href="https://www.welit.co.za" 
+                  target="_blank" 
+                  rel="noopener noreferrer"
+                  className="text-[#F37022] hover:text-white transition-colors font-medium"
+                >
+                  WELIT - We Live in Technology
+                </a>
+              </p>
+            </div>
           </div>
         </div>
       </div>
