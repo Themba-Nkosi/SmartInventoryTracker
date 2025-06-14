@@ -26,7 +26,7 @@ const AboutSection: React.FC = () => {
                 </p>
                 <div className="flex justify-center items-center gap-6 mt-6 text-sm font-semibold text-[#F37022]">
                   <div className="text-center">
-                    <div className="text-2xl font-bold">300+</div>
+                    <div className="text-2xl font-bold">30+</div>
                     <div>Projects Completed</div>
                   </div>
                   <div className="w-px h-12 bg-[#F37022]/30"></div>
