@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect } from 'react';
 import HeroSection from '@/components/HeroSection';
 import AboutSection from '@/components/AboutSection';
 import ServicesSection from '@/components/ServicesSection';
@@ -15,6 +15,21 @@ import DiagonalBanner from '@/components/DiagonalBanner';
 import { Helmet } from 'react-helmet';
 
 const Home: React.FC = () => {
+  // Handle hash navigation for direct links like /#about
+  useEffect(() => {
+    const hash = window.location.hash;
+    if (hash) {
+      const id = hash.substring(1); // Remove the #
+      setTimeout(() => {
+        const element = document.getElementById(id);
+        if (element) {
+          const y = element.getBoundingClientRect().top + window.scrollY - 80;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }, 100); // Small delay to ensure page is rendered
+    }
+  }, []);
+
   return (
     <>
       <Helmet>
