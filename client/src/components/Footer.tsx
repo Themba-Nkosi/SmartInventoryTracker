@@ -1,6 +1,5 @@
 import React from 'react';
 import { Link, useLocation } from 'wouter';
-import { Facebook, Linkedin, Twitter, Instagram } from 'lucide-react';
 import verticalLogo from '../assets/VERTICAL ORANGE.png';
 import welitLogo from '@assets/ChatGPT Image Jun 14, 2025, 05_52_35 PM_1749916469733.png';
 
@@ -96,20 +95,6 @@ const Footer: React.FC = () => {
               <li>011 674 0922</li>
               <li>info@sksbusiness.co.za</li>
             </ul>
-            <div className="flex space-x-4 mt-4">
-              <a href="#" className="text-white hover:text-[#F37022] transition-colors">
-                <Facebook className="h-5 w-5" />
-              </a>
-              <a href="#" className="text-white hover:text-[#F37022] transition-colors">
-                <Linkedin className="h-5 w-5" />
-              </a>
-              <a href="#" className="text-white hover:text-[#F37022] transition-colors">
-                <Twitter className="h-5 w-5" />
-              </a>
-              <a href="#" className="text-white hover:text-[#F37022] transition-colors">
-                <Instagram className="h-5 w-5" />
-              </a>
-            </div>
           </div>
         </div>
         
