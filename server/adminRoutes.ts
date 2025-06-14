@@ -414,8 +414,6 @@ router.get("/projects/:id", isAdmin, async (req: Request, res: Response) => {
 // Create a new project
 router.post("/projects", isAdmin, async (req: Request, res: Response) => {
   try {
-    const fs = require('fs');
-    const path = require('path');
     const projectsPath = path.join(process.cwd(), 'data', 'projects.json');
     
     let projects = [];
@@ -450,8 +448,6 @@ router.post("/projects", isAdmin, async (req: Request, res: Response) => {
 // Update a project
 router.put("/projects/:id", isAdmin, async (req: Request, res: Response) => {
   try {
-    const fs = require('fs');
-    const path = require('path');
     const projectsPath = path.join(process.cwd(), 'data', 'projects.json');
     
     if (!fs.existsSync(projectsPath)) {
@@ -487,8 +483,6 @@ router.put("/projects/:id", isAdmin, async (req: Request, res: Response) => {
 // Delete a project
 router.delete("/projects/:id", isAdmin, async (req: Request, res: Response) => {
   try {
-    const fs = require('fs');
-    const path = require('path');
     const projectsPath = path.join(process.cwd(), 'data', 'projects.json');
     
     if (!fs.existsSync(projectsPath)) {

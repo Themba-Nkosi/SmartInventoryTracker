@@ -1,5 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import { GraduationCap, Users, CheckCircle } from 'lucide-react';
+import sksProjectImage from "@assets/SKS BISINESS PROFILE _Page_10_1749476185110.jpg";
 
 const ImpactSection: React.FC = () => {
   const counterRef = useRef<HTMLDivElement>(null);
@@ -117,7 +118,7 @@ const ImpactSection: React.FC = () => {
           
           <div>
             <img 
-              src="/attached_assets/SKS BISINESS PROFILE _Page_10_1749476185110.jpg" 
+              src={sksProjectImage} 
               alt="SKS Township and Rural Revitalisation Projects" 
               className="rounded-lg shadow-lg w-full h-auto"
             />
