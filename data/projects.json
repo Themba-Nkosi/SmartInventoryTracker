@@ -7,7 +7,9 @@
     "duration": "24 months",
     "value": "R 193,048,253.82",
     "category": "Infrastructure",
-    "images": ["square_jos.jpg"],
+    "images": [
+      "square_jos.jpg"
+    ],
     "completion": "Awarded"
   },
   {
@@ -18,7 +20,9 @@
     "duration": "12 months",
     "value": "R 25,726,087.56",
     "category": "Electrical Infrastructure",
-    "images": ["telkom-logo.webp"],
+    "images": [
+      "telkom-logo.webp"
+    ],
     "completion": "Awarded"
   },
   {
@@ -29,7 +33,9 @@
     "duration": "18 months",
     "value": "R 17,644,178.26",
     "category": "Electrical Maintenance",
-    "images": ["eskom-logo_orig.png"],
+    "images": [
+      "eskom-logo_orig.png"
+    ],
     "completion": "Completed"
   },
   {
@@ -40,7 +46,9 @@
     "duration": "6 months",
     "value": "R 2,500,000.00",
     "category": "Building Maintenance",
-    "images": ["PNG GREY.png"],
+    "images": [
+      "PNG GREY.png"
+    ],
     "completion": "Completed"
   },
   {
@@ -51,7 +59,9 @@
     "duration": "4 months",
     "value": "R 2,818,198.86",
     "category": "Electrical Maintenance",
-    "images": ["PNG GREY.png"],
+    "images": [
+      "PNG GREY.png"
+    ],
     "completion": "Completed"
   },
   {
@@ -62,7 +72,9 @@
     "duration": "12 months",
     "value": "R 2,636,829.79",
     "category": "HVAC Maintenance",
-    "images": ["PNG GREY.png"],
+    "images": [
+      "PNG GREY.png"
+    ],
     "completion": "Completed"
   },
   {
@@ -73,7 +85,9 @@
     "duration": "24 months",
     "value": "R 2,733,276.00",
     "category": "Landscaping",
-    "images": ["PNG GREY.png"],
+    "images": [
+      "PNG GREY.png"
+    ],
     "completion": "Completed"
   },
   {
@@ -84,7 +98,9 @@
     "duration": "8 months",
     "value": "R 2,285,570.38",
     "category": "HVAC Systems",
-    "images": ["PNG GREY.png"],
+    "images": [
+      "PNG GREY.png"
+    ],
     "completion": "Completed"
   },
   {
@@ -95,7 +111,9 @@
     "duration": "6 months",
     "value": "R 1,882,692.50",
     "category": "Building Maintenance",
-    "images": ["PNG GREY.png"],
+    "images": [
+      "PNG GREY.png"
+    ],
     "completion": "Completed"
   },
   {
@@ -106,7 +124,9 @@
     "duration": "6 months",
     "value": "R 1,750,337.40",
     "category": "Electrical Installation",
-    "images": ["PNG GREY.png"],
+    "images": [
+      "PNG GREY.png"
+    ],
     "completion": "Completed"
   },
   {
@@ -117,7 +137,9 @@
     "duration": "8 months",
     "value": "R 871,198.10",
     "category": "Education Infrastructure",
-    "images": ["PNG GREY.png"],
+    "images": [
+      "PNG GREY.png"
+    ],
     "completion": "Completed"
   },
   {
@@ -128,7 +150,23 @@
     "duration": "3 months",
     "value": "R 800,000.00",
     "category": "HVAC Maintenance",
-    "images": ["PNG GREY.png"],
+    "images": [
+      "PNG GREY.png"
+    ],
     "completion": "Completed"
+  },
+  {
+    "id": 13,
+    "title": "Hospital HVAC Upgrade",
+    "client": "Department of Health",
+    "description": "Complete overhaul of hospital heating, ventilation, and air conditioning systems",
+    "duration": "8 months",
+    "value": "R 3,500,000",
+    "category": "HVAC Systems",
+    "completion": "In Progress",
+    "isActive": true,
+    "images": [
+      "PNG GREY.png"
+    ]
   }
 ]
