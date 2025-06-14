@@ -15,7 +15,8 @@ const isAdmin = (req: Request, res: Response, next: Function) => {
     hasSession: !!req.session,
     hasUser: !!req.session?.user,
     isAdmin: req.session?.user?.isAdmin,
-    sessionId: req.sessionID
+    sessionId: req.sessionID,
+    fullSession: req.session
   });
   
   if (!req.session || !req.session.user || !req.session.user.isAdmin) {
@@ -122,8 +123,26 @@ router.get("/vacancies/:id", isAdmin, async (req: Request, res: Response) => {
 // Create a new vacancy
 router.post("/vacancies", isAdmin, async (req: Request, res: Response) => {
   try {
-    // Validate request body
-    const vacancyData = insertVacancySchema.parse(req.body);
+    // Transform CMS form data to match database schema
+    const transformedData = {
+      title: req.body.title,
+      location: req.body.location,
+      type: req.body.type,
+      department: req.body.department || "General", // Default department
+      salary: req.body.salary,
+      experience: req.body.experience || "Not specified",
+      description: req.body.description,
+      responsibilities: typeof req.body.responsibilities === 'string' 
+        ? req.body.responsibilities.split('\n').filter(item => item.trim())
+        : req.body.responsibilities || [],
+      requirements: typeof req.body.requirements === 'string'
+        ? req.body.requirements.split('\n').filter(item => item.trim())
+        : req.body.requirements || [],
+      active: req.body.isActive !== undefined ? req.body.isActive : true
+    };
+    
+    // Validate transformed data
+    const vacancyData = insertVacancySchema.parse(transformedData);
     
     const vacancy = await storage.createVacancy(vacancyData);
     res.status(201).json(vacancy);
@@ -140,9 +159,26 @@ router.post("/vacancies", isAdmin, async (req: Request, res: Response) => {
 router.put("/vacancies/:id", isAdmin, async (req: Request, res: Response) => {
   try {
     const id = parseInt(req.params.id);
-    const vacancyData = req.body;
     
-    const updatedVacancy = await storage.updateVacancy(id, vacancyData);
+    // Transform CMS form data to match database schema
+    const transformedData = {
+      title: req.body.title,
+      location: req.body.location,
+      type: req.body.type,
+      department: req.body.department || "General",
+      salary: req.body.salary,
+      experience: req.body.experience || "Not specified",
+      description: req.body.description,
+      responsibilities: typeof req.body.responsibilities === 'string' 
+        ? req.body.responsibilities.split('\n').filter(item => item.trim())
+        : req.body.responsibilities || [],
+      requirements: typeof req.body.requirements === 'string'
+        ? req.body.requirements.split('\n').filter(item => item.trim())
+        : req.body.requirements || [],
+      active: req.body.isActive !== undefined ? req.body.isActive : true
+    };
+    
+    const updatedVacancy = await storage.updateVacancy(id, transformedData);
     if (!updatedVacancy) {
       return res.status(404).json({ error: "Vacancy not found" });
     }
