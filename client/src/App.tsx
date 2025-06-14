@@ -8,7 +8,7 @@ import Home from "@/pages/Home";
 import Vacancies from "@/pages/Vacancies";
 import Gallery from "@/pages/Gallery";
 import CSI from "@/pages/CSI";
-import Admin from "@/pages/AdminSimple";
+import Admin from "@/pages/CMSAdmin";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useEffect } from "react";

@@ -329,4 +329,154 @@ router.delete("/csi/:id", isAdmin, async (req: Request, res: Response) => {
   }
 });
 
+// ===== PROJECT ROUTES =====
+// Get all projects (admin can see inactive too)
+router.get("/projects", isAdmin, async (req: Request, res: Response) => {
+  try {
+    // For now, read from the JSON file since we don't have project database storage yet
+    const fs = require('fs');
+    const path = require('path');
+    const projectsPath = path.join(process.cwd(), 'data', 'projects.json');
+    
+    if (fs.existsSync(projectsPath)) {
+      const projectsData = fs.readFileSync(projectsPath, 'utf8');
+      const projects = JSON.parse(projectsData);
+      res.json(projects);
+    } else {
+      res.json([]);
+    }
+  } catch (error) {
+    console.error("Error fetching projects:", error);
+    res.status(500).json({ error: "Failed to fetch projects" });
+  }
+});
+
+// Get a single project
+router.get("/projects/:id", isAdmin, async (req: Request, res: Response) => {
+  try {
+    const fs = require('fs');
+    const path = require('path');
+    const projectsPath = path.join(process.cwd(), 'data', 'projects.json');
+    
+    if (fs.existsSync(projectsPath)) {
+      const projectsData = fs.readFileSync(projectsPath, 'utf8');
+      const projects = JSON.parse(projectsData);
+      const project = projects.find((p: any) => p.id === parseInt(req.params.id));
+      
+      if (!project) {
+        return res.status(404).json({ error: "Project not found" });
+      }
+      
+      res.json(project);
+    } else {
+      res.status(404).json({ error: "Project not found" });
+    }
+  } catch (error) {
+    console.error("Error fetching project:", error);
+    res.status(500).json({ error: "Failed to fetch project" });
+  }
+});
+
+// Create a new project
+router.post("/projects", isAdmin, async (req: Request, res: Response) => {
+  try {
+    const fs = require('fs');
+    const path = require('path');
+    const projectsPath = path.join(process.cwd(), 'data', 'projects.json');
+    
+    let projects = [];
+    if (fs.existsSync(projectsPath)) {
+      const projectsData = fs.readFileSync(projectsPath, 'utf8');
+      projects = JSON.parse(projectsData);
+    }
+    
+    // Create new project with auto-incrementing ID
+    const newProject = {
+      id: projects.length > 0 ? Math.max(...projects.map((p: any) => p.id)) + 1 : 1,
+      ...req.body,
+      images: ["PNG GREY.png"] // Default SKS logo
+    };
+    
+    projects.push(newProject);
+    
+    // Ensure data directory exists
+    const dataDir = path.join(process.cwd(), 'data');
+    if (!fs.existsSync(dataDir)) {
+      fs.mkdirSync(dataDir, { recursive: true });
+    }
+    
+    fs.writeFileSync(projectsPath, JSON.stringify(projects, null, 2));
+    res.status(201).json(newProject);
+  } catch (error) {
+    console.error("Error creating project:", error);
+    res.status(500).json({ error: "Failed to create project" });
+  }
+});
+
+// Update a project
+router.put("/projects/:id", isAdmin, async (req: Request, res: Response) => {
+  try {
+    const fs = require('fs');
+    const path = require('path');
+    const projectsPath = path.join(process.cwd(), 'data', 'projects.json');
+    
+    if (!fs.existsSync(projectsPath)) {
+      return res.status(404).json({ error: "Project not found" });
+    }
+    
+    const projectsData = fs.readFileSync(projectsPath, 'utf8');
+    let projects = JSON.parse(projectsData);
+    
+    const projectIndex = projects.findIndex((p: any) => p.id === parseInt(req.params.id));
+    if (projectIndex === -1) {
+      return res.status(404).json({ error: "Project not found" });
+    }
+    
+    // Update project while preserving ID and images
+    const updatedProject = {
+      ...projects[projectIndex],
+      ...req.body,
+      id: projects[projectIndex].id,
+      images: projects[projectIndex].images
+    };
+    
+    projects[projectIndex] = updatedProject;
+    fs.writeFileSync(projectsPath, JSON.stringify(projects, null, 2));
+    
+    res.json(updatedProject);
+  } catch (error) {
+    console.error("Error updating project:", error);
+    res.status(500).json({ error: "Failed to update project" });
+  }
+});
+
+// Delete a project
+router.delete("/projects/:id", isAdmin, async (req: Request, res: Response) => {
+  try {
+    const fs = require('fs');
+    const path = require('path');
+    const projectsPath = path.join(process.cwd(), 'data', 'projects.json');
+    
+    if (!fs.existsSync(projectsPath)) {
+      return res.status(404).json({ error: "Project not found" });
+    }
+    
+    const projectsData = fs.readFileSync(projectsPath, 'utf8');
+    let projects = JSON.parse(projectsData);
+    
+    const projectIndex = projects.findIndex((p: any) => p.id === parseInt(req.params.id));
+    if (projectIndex === -1) {
+      return res.status(404).json({ error: "Project not found" });
+    }
+    
+    projects.splice(projectIndex, 1);
+    fs.writeFileSync(projectsPath, JSON.stringify(projects, null, 2));
+    
+    res.json({ success: true });
+  } catch (error) {
+    console.error("Error deleting project:", error);
+    res.status(500).json({ error: "Failed to delete project" });
+  }
+});
+
 export default router;
