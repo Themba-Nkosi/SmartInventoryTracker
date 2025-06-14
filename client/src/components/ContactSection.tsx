@@ -97,7 +97,7 @@ const ContactSection: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-bold mb-1">Head Office</h4>
-                    <p>1163 Frans Venter Street, Eternia Avenue, Roodepoort 1709</p>
+                    <p>3 Frans Venter St, Florida, Roodepoort, 1709</p>
                   </div>
                 </div>
               </div>
