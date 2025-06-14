@@ -9,6 +9,43 @@ const AboutSection: React.FC = () => {
         <div className="text-center mb-16">
           <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-4">About <span className="text-[#F37022]">SKS</span></h2>
           <p className="max-w-3xl mx-auto text-lg">Our legacy of excellence, family-owned values, and commitment to quality have made us a trusted partner in the construction industry.</p>
+          
+          {/* 20th Anniversary Celebration */}
+          <div className="mt-12 mx-auto max-w-2xl">
+            <div className="relative bg-gradient-to-r from-[#F37022]/10 via-yellow-50 to-[#F37022]/10 p-8 rounded-2xl border border-[#F37022]/20">
+              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2">
+                <div className="bg-gradient-to-r from-[#F37022] to-[#FF8C42] px-6 py-2 rounded-full shadow-lg">
+                  <span className="text-white font-bold text-sm">🎊 20 YEARS OF EXCELLENCE 🎊</span>
+                </div>
+              </div>
+              <div className="mt-4">
+                <h3 className="text-2xl font-bold text-[#303030] mb-3">Two Decades of Building Dreams</h3>
+                <p className="text-gray-700">
+                  Since 2004, we've been transforming communities through quality construction, 
+                  reliable maintenance services, and unwavering commitment to our clients' success.
+                </p>
+                <div className="flex justify-center items-center gap-6 mt-6 text-sm font-semibold text-[#F37022]">
+                  <div className="text-center">
+                    <div className="text-2xl font-bold">300+</div>
+                    <div>Projects Completed</div>
+                  </div>
+                  <div className="w-px h-12 bg-[#F37022]/30"></div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold">20</div>
+                    <div>Years of Service</div>
+                  </div>
+                  <div className="w-px h-12 bg-[#F37022]/30"></div>
+                  <div className="text-center">
+                    <div className="text-2xl font-bold">100+</div>
+                    <div>Happy Clients</div>
+                  </div>
+                </div>
+              </div>
+              {/* Decorative elements */}
+              <div className="absolute top-4 right-4 w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></div>
+              <div className="absolute bottom-4 left-4 w-2 h-2 bg-[#F37022] rounded-full animate-pulse"></div>
+            </div>
+          </div>
         </div>
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">

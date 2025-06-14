@@ -82,11 +82,37 @@ const HeroSection: React.FC = () => {
       
       <div className="container mx-auto px-4 relative z-10">
         <div className="max-w-3xl text-white">
+          {/* 20th Anniversary Badge */}
+          <div className="inline-flex items-center gap-3 mb-6 animate-fade-in">
+            <div className="relative">
+              <div className="bg-gradient-to-r from-[#F37022] to-[#FF8C42] px-6 py-3 rounded-full shadow-lg border-2 border-white/20">
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center">
+                    <span className="text-white text-xs font-bold">🎉</span>
+                  </div>
+                  <span className="text-white font-bold text-sm tracking-wide">
+                    CELEBRATING 20 YEARS
+                  </span>
+                  <div className="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center">
+                    <span className="text-white text-xs font-bold">✨</span>
+                  </div>
+                </div>
+              </div>
+              {/* Decorative sparkles */}
+              <div className="absolute -top-2 -right-2 w-4 h-4 bg-yellow-300 rounded-full animate-pulse opacity-80"></div>
+              <div className="absolute -bottom-1 -left-2 w-3 h-3 bg-yellow-200 rounded-full animate-pulse opacity-70 animation-delay-300"></div>
+            </div>
+          </div>
+
           <h1 className="text-4xl md:text-6xl font-bold font-montserrat mb-6 animate-fade-in">
-            Build. Grow. Inspire.
+            <span className="relative">
+              Build. Grow. Inspire.
+              {/* Decorative underline */}
+              <div className="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-[#F37022] via-yellow-400 to-[#F37022] rounded-full opacity-80"></div>
+            </span>
           </h1>
           <p className="text-lg md:text-xl mb-10 animate-fade-in-delay-300">
-            SKS Business Solutions delivers turnkey construction and maintenance services with a commitment to excellence and community impact.
+            Two decades of delivering turnkey construction and maintenance services with a commitment to excellence and community impact.
           </p>
           <div className="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4 animate-fade-in-delay-600">
             <Button 
