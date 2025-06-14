@@ -9,6 +9,8 @@ import Vacancies from "@/pages/Vacancies";
 import Gallery from "@/pages/Gallery";
 import CSI from "@/pages/CSI";
 import Admin from "@/pages/CMSAdmin";
+import PrivacyPolicy from "@/pages/PrivacyPolicy";
+import TermsOfService from "@/pages/TermsOfService";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import { useEffect } from "react";
@@ -29,6 +31,8 @@ function Router() {
         <Route path="/vacancies" component={Vacancies}/>
         <Route path="/gallery" component={Gallery}/>
         <Route path="/csi" component={CSI}/>
+        <Route path="/privacy-policy" component={PrivacyPolicy}/>
+        <Route path="/terms-of-service" component={TermsOfService}/>
         <Route path="/admin" component={Admin}/>
         <Route path="/admin/:section" component={Admin}/>
         <Route component={NotFound} />

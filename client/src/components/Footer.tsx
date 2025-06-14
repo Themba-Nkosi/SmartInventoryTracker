@@ -1,9 +1,19 @@
 import React from 'react';
+import { Link, useLocation } from 'wouter';
 import { Facebook, Linkedin, Twitter, Instagram } from 'lucide-react';
 import verticalLogo from '../assets/VERTICAL ORANGE.png';
 
 const Footer: React.FC = () => {
-  const scrollToSection = (id: string) => {
+  const [location, setLocation] = useLocation();
+
+  const navigateToSection = (id: string) => {
+    // If we're not on home page, navigate to home first
+    if (location !== '/') {
+      setLocation(`/#${id}`);
+      return;
+    }
+    
+    // If we're on home page, scroll to section
     const element = document.getElementById(id);
     if (element) {
       const y = element.getBoundingClientRect().top + window.pageYOffset - 80;
@@ -31,7 +41,7 @@ const Footer: React.FC = () => {
             <ul className="space-y-2">
               <li>
                 <button 
-                  onClick={() => scrollToSection('home')}
+                  onClick={() => navigateToSection('home')}
                   className="hover:text-[#F37022] transition-colors text-left"
                 >
                   Home
@@ -39,7 +49,7 @@ const Footer: React.FC = () => {
               </li>
               <li>
                 <button 
-                  onClick={() => scrollToSection('about')}
+                  onClick={() => navigateToSection('about')}
                   className="hover:text-[#F37022] transition-colors text-left"
                 >
                   About Us
@@ -47,7 +57,7 @@ const Footer: React.FC = () => {
               </li>
               <li>
                 <button 
-                  onClick={() => scrollToSection('services')}
+                  onClick={() => navigateToSection('services')}
                   className="hover:text-[#F37022] transition-colors text-left"
                 >
                   Services
@@ -55,7 +65,7 @@ const Footer: React.FC = () => {
               </li>
               <li>
                 <button 
-                  onClick={() => scrollToSection('projects')}
+                  onClick={() => navigateToSection('projects')}
                   className="hover:text-[#F37022] transition-colors text-left"
                 >
                   Projects
@@ -63,7 +73,7 @@ const Footer: React.FC = () => {
               </li>
               <li>
                 <button 
-                  onClick={() => scrollToSection('impact')}
+                  onClick={() => navigateToSection('impact')}
                   className="hover:text-[#F37022] transition-colors text-left"
                 >
                   Our Impact
@@ -102,11 +112,26 @@ const Footer: React.FC = () => {
           </div>
         </div>
         
-        <div className="border-t border-white border-opacity-20 pt-6 flex flex-col md:flex-row justify-between items-center">
-          <p className="text-sm opacity-70">© {new Date().getFullYear()} SKS Business Solutions. All rights reserved.</p>
-          <div className="flex space-x-6 mt-4 md:mt-0 text-sm opacity-70">
-            <a href="#" className="hover:text-[#F37022] transition-colors">Privacy Policy</a>
-            <a href="#" className="hover:text-[#F37022] transition-colors">Terms of Service</a>
+        <div className="border-t border-white border-opacity-20 pt-6">
+          <div className="flex flex-col md:flex-row justify-between items-center mb-4">
+            <p className="text-sm opacity-70">© {new Date().getFullYear()} SKS Business Solutions. All rights reserved.</p>
+            <div className="flex space-x-6 mt-4 md:mt-0 text-sm opacity-70">
+              <Link href="/privacy-policy" className="hover:text-[#F37022] transition-colors">Privacy Policy</Link>
+              <Link href="/terms-of-service" className="hover:text-[#F37022] transition-colors">Terms of Service</Link>
+            </div>
+          </div>
+          <div className="text-center">
+            <p className="text-sm opacity-70">
+              Website created by{' '}
+              <a 
+                href="https://www.welit.co.za" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="text-[#F37022] hover:text-white transition-colors font-medium"
+              >
+                WELIT - We Live in Technology
+              </a>
+            </p>
           </div>
         </div>
       </div>
