@@ -43,31 +43,31 @@ const ServicesSection: React.FC = () => {
   const services = [
     {
       title: "Civil Works",
-      description: "Comprehensive civil engineering solutions for infrastructure development and maintenance.",
+      description: "Earthworks, road construction, storm water, water and sewer reticulation including culverts, bridges, foundations and slabs.",
       icon: <TrafficCone className="h-6 w-6 text-white" />,
       image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80"
     },
     {
-      title: "Construction",
-      description: "Full-service construction capabilities from planning to execution with quality craftsmanship.",
+      title: "General Building",
+      description: "Building maintenance, refurbishments and upgrades including painting, tiling, carpeting, glazing, roof waterproofing, plastering, and partitions.",
       icon: <HardHat className="h-6 w-6 text-white" />,
       image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80"
     },
     {
-      title: "Electrical Works",
-      description: "Professional electrical installation, maintenance, and repair services for all your needs.",
+      title: "Electrical Services",
+      description: "Electrical maintenance, generator supply, repairs & maintenance, UPS supply & installation, meter audits, major and minor reticulations, HV/MV/LV fault repairs.",
       icon: <Zap className="h-6 w-6 text-white" />,
       image: "https://images.unsplash.com/photo-1564182842519-8a3b2af3e228?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80"
     },
     {
-      title: "Building Maintenance",
-      description: "Comprehensive maintenance and upgrade solutions to keep your facilities in optimal condition.",
+      title: "Maintenance Services",
+      description: "Comprehensive maintenance solutions including plumbing, electrical, metalwork, balustrades, burglar proofing, ceiling installations, and general facility upkeep.",
       icon: <Wrench className="h-6 w-6 text-white" />,
       image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80"
     },
     {
       title: "Vegetation Management",
-      description: "Expert landscape and vegetation services to enhance and maintain your property's exterior.",
+      description: "Professional vegetation management, bush clearing, grass cutting, tree felling, landscaping, slope protection, and installation of guardrails and fencing.",
       icon: <Leaf className="h-6 w-6 text-white" />,
       image: "https://images.unsplash.com/photo-1605117882932-f9e32b03fea9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80"
     }

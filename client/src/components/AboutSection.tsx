@@ -58,12 +58,20 @@ const AboutSection: React.FC = () => {
           </div>
           
           <div>
-            <h3 className="text-2xl font-bold font-montserrat mb-4">Our Purpose</h3>
-            <p className="text-lg mb-6 italic">"To inspire a more resilient world."</p>
+            <h3 className="text-2xl font-bold font-montserrat mb-4">Our Mission</h3>
+            <p className="text-lg mb-6 italic">"To Work Safe, Flawlessly, Clean and Provide Quality Workmanship by Using SABS Approved Material and Skilled Personnel Always."</p>
+            
+            <h3 className="text-2xl font-bold font-montserrat mb-4">Our Vision</h3>
+            <p className="text-lg mb-6">To be a Preferred Service Provider and a Power House in General and Maintenance, Civil, Electrical and Construction Both in the Private and Public Sector.</p>
             
             <h3 className="text-2xl font-bold font-montserrat mb-4">Our Legacy</h3>
             <p className="mb-6">
-              From humble beginnings, SKS Business Solutions has grown into a trusted name in construction and maintenance services while maintaining our family-owned values and commitment to excellence.
+              Founded in June 2005 by the late Siphiwe Zwane in the township of Soweto, SKS Business Solutions has grown from humble beginnings to become a trusted name in construction and maintenance services. Now led by Zama Zwane, who worked closely with her father since inception, we continue to honor his legacy while maintaining our family-owned values and commitment to excellence.
+            </p>
+            
+            <h3 className="text-2xl font-bold font-montserrat mb-4">Our Commitment to Empowerment</h3>
+            <p className="mb-6">
+              As a 100% black-owned, township-based company, SKS demonstrates that disability is not a barrier to success. We proudly employ women, youth, and persons with disabilities, having created over 500 jobs since our inception while contributing to township and rural economy revitalization.
             </p>
             
             <div className="space-y-6">

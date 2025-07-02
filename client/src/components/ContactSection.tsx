@@ -77,7 +77,8 @@ const ContactSection: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-bold mb-1">Phone</h4>
-                    <p>011 674 0922</p>
+                    <p>011 047-0455</p>
+                    <p className="text-sm text-gray-600">Cell: 065 809-6249</p>
                   </div>
                 </div>
                 
@@ -87,7 +88,7 @@ const ContactSection: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-bold mb-1">Email</h4>
-                    <p>info@sksbusiness.co.za</p>
+                    <p>sksbus@gmail.com</p>
                   </div>
                 </div>
                 
@@ -96,8 +97,20 @@ const ContactSection: React.FC = () => {
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div>
-                    <h4 className="font-bold mb-1">Head Office</h4>
-                    <p>3 Frans Venter St, Florida, Roodepoort, 1709</p>
+                    <h4 className="font-bold mb-1">Head Office - Gauteng</h4>
+                    <p>1 Frans Venter Street</p>
+                    <p>C/O Eitemal Avenue, Florida, 1709</p>
+                  </div>
+                </div>
+                
+                <div className="flex items-start">
+                  <div className="mr-4 bg-[#F37022] rounded-full p-3 text-white flex items-center justify-center">
+                    <Building className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h4 className="font-bold mb-1">Branch Offices</h4>
+                    <p className="mb-2"><strong>Mpumalanga:</strong> 1 De Jager Street, Volkrust, 2470</p>
+                    <p><strong>North West:</strong> 195 Thabo Mbeki Street, Rustenburg, 0302</p>
                   </div>
                 </div>
               </div>
