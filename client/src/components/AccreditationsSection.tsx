@@ -1,5 +1,8 @@
 import React from 'react';
-import { Check, Award, Shield, FileCheck } from 'lucide-react';
+import dolLogo from '@assets/dol_1751449560629.jpg';
+import cidbLogo from '@assets/CIDB_LogoCMYK-1-ozigeds7qcyubbyessmsx5sq70zcosh4zu79lb5w1c_1751449560630.png';
+import nhbrcLogo from '@assets/nhbrc-160238_1751449560630.png';
+import psiraLogo from '@assets/PSIRAVerticallogo_1751449560631.png';
 
 const AccreditationsSection: React.FC = () => {
   return (
@@ -13,8 +16,12 @@ const AccreditationsSection: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {/* NHBRC Registration */}
           <div className="bg-white p-6 rounded-lg shadow-md border-t-4 border-[#F37022] hover:shadow-lg transition-shadow duration-300">
-            <div className="flex items-center justify-center w-12 h-12 bg-[#F37022]/10 rounded-full mb-4 mx-auto">
-              <Award className="h-6 w-6 text-[#F37022]" />
+            <div className="flex items-center justify-center h-16 mb-4 mx-auto">
+              <img 
+                src={nhbrcLogo} 
+                alt="NHBRC Logo" 
+                className="h-full w-auto object-contain"
+              />
             </div>
             <h3 className="text-xl font-bold text-center mb-4">NHBRC</h3>
             <p className="text-center text-gray-600 mb-3">National Home Builders Registration Council</p>
@@ -24,8 +31,12 @@ const AccreditationsSection: React.FC = () => {
           
           {/* CIDB Registration */}
           <div className="bg-white p-6 rounded-lg shadow-md border-t-4 border-[#F37022] hover:shadow-lg transition-shadow duration-300">
-            <div className="flex items-center justify-center w-12 h-12 bg-[#F37022]/10 rounded-full mb-4 mx-auto">
-              <Shield className="h-6 w-6 text-[#F37022]" />
+            <div className="flex items-center justify-center h-16 mb-4 mx-auto">
+              <img 
+                src={cidbLogo} 
+                alt="CIDB Logo" 
+                className="h-full w-auto object-contain"
+              />
             </div>
             <h3 className="text-xl font-bold text-center mb-4">CIDB</h3>
             <p className="text-center text-gray-600 mb-3">Construction Industry Development Board</p>
@@ -33,10 +44,14 @@ const AccreditationsSection: React.FC = () => {
             <p className="text-center text-[#F37022] font-bold">172903</p>
           </div>
           
-          {/* Electrical Contractor Registration */}
+          {/* DOL Registration */}
           <div className="bg-white p-6 rounded-lg shadow-md border-t-4 border-[#F37022] hover:shadow-lg transition-shadow duration-300">
-            <div className="flex items-center justify-center w-12 h-12 bg-[#F37022]/10 rounded-full mb-4 mx-auto">
-              <FileCheck className="h-6 w-6 text-[#F37022]" />
+            <div className="flex items-center justify-center h-16 mb-4 mx-auto">
+              <img 
+                src={dolLogo} 
+                alt="Department of Labour Logo" 
+                className="h-full w-auto object-contain"
+              />
             </div>
             <h3 className="text-xl font-bold text-center mb-4">DOL</h3>
             <p className="text-center text-gray-600 mb-3">Electrical Contractor Registration</p>
@@ -46,8 +61,12 @@ const AccreditationsSection: React.FC = () => {
           
           {/* PSIRA Registration */}
           <div className="bg-white p-6 rounded-lg shadow-md border-t-4 border-[#F37022] hover:shadow-lg transition-shadow duration-300">
-            <div className="flex items-center justify-center w-12 h-12 bg-[#F37022]/10 rounded-full mb-4 mx-auto">
-              <Check className="h-6 w-6 text-[#F37022]" />
+            <div className="flex items-center justify-center h-16 mb-4 mx-auto">
+              <img 
+                src={psiraLogo} 
+                alt="PSIRA Logo" 
+                className="h-full w-auto object-contain"
+              />
             </div>
             <h3 className="text-xl font-bold text-center mb-4">PSIRA</h3>
             <p className="text-center text-gray-600 mb-3">Private Security Industry Regulatory Authority</p>
