@@ -41,7 +41,23 @@ const AccreditationsSection: React.FC = () => {
             <h3 className="text-xl font-bold text-center mb-4">CIDB</h3>
             <p className="text-center text-gray-600 mb-3">Construction Industry Development Board</p>
             <p className="text-center font-semibold">Registration Number:</p>
-            <p className="text-center text-[#F37022] font-bold">172903</p>
+            <p className="text-center text-[#F37022] font-bold mb-3">172903</p>
+            <p className="text-center font-semibold">Gradings:</p>
+            <div className="text-center text-sm text-gray-700">
+              <div className="grid grid-cols-2 gap-1">
+                <span className="text-[#F37022] font-medium">PE 7CE</span>
+                <span className="text-[#F37022] font-medium">6EB</span>
+                <span className="text-[#F37022] font-medium">8GB</span>
+                <span className="text-[#F37022] font-medium">7SE</span>
+                <span className="text-[#F37022] font-medium">5SF</span>
+                <span className="text-[#F37022] font-medium">7SI</span>
+                <span className="text-[#F37022] font-medium">5SN</span>
+                <span className="text-[#F37022] font-medium">5SO</span>
+                <span className="text-[#F37022] font-medium">5SQ</span>
+                <span className="text-[#F37022] font-medium">7EP</span>
+                <span className="text-[#F37022] font-medium">7ME</span>
+              </div>
+            </div>
           </div>
           
           {/* DOL Registration */}
