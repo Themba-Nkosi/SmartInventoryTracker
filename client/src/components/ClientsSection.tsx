@@ -7,7 +7,7 @@ import telkomLogo from "@assets/telkom-logo.webp";
 import eskomLogo from "@assets/eskom-logo_orig.png";
 import afrisamLogo from "@assets/Afrisam_Horizontal-Logo-and-POL-2020-1024x478.jpg";
 import airportsLogo from "@assets/logo.png";
-import joburgLogo from "@assets/1.png";
+import joburgLogo from "@assets/City_of_Johannesburg_logo.svg_1752067518265.png";
 import ekurhuleniLogo from "@assets/0000908707_resized_ekurhuleni1022x575.jpg";
 import gautengLogo from "@assets/thumb_3_infrastructure_development.png";
 import healthLogo from "@assets/download.jpg";
