@@ -26,6 +26,7 @@ interface ProjectCardProps {
   category: string;
   images: string[];
   completion: string;
+  highlighted?: boolean;
 }
 
 const ProjectCard: React.FC<ProjectCardProps> = ({
@@ -36,7 +37,8 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   value,
   category,
   images,
-  completion
+  completion,
+  highlighted = false
 }) => {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
 
@@ -65,7 +67,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <div className="bg-[#303030] rounded-lg overflow-hidden shadow-lg cursor-pointer hover:shadow-xl transition-shadow duration-300 h-full flex flex-col">
+        <div className={`${highlighted ? 'bg-gradient-to-br from-[#F37022] to-[#e5641e] border-2 border-[#F37022] shadow-2xl' : 'bg-[#303030]'} rounded-lg overflow-hidden shadow-lg cursor-pointer hover:shadow-xl transition-shadow duration-300 h-full flex flex-col`}>
           <div className="relative h-48 overflow-hidden bg-white flex items-center justify-center p-6">
             <img 
               src={imageList[0]} 
@@ -77,6 +79,13 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 {category}
               </Badge>
             </div>
+            {highlighted && (
+              <div className="absolute top-2 left-2">
+                <Badge variant="outline" className="bg-yellow-500 text-black border-none font-bold">
+                  Featured Project
+                </Badge>
+              </div>
+            )}
           </div>
           <div className="p-5 flex-grow flex flex-col">
             <div className="mb-2">
@@ -284,6 +293,7 @@ const ProjectsSection: React.FC = () => {
               <ProjectCard 
                 key={index}
                 {...project}
+                highlighted={project.highlighted}
               />
             ))}
           </div>

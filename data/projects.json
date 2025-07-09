@@ -168,5 +168,48 @@
     "images": [
       "PNG GREY.png"
     ]
+  },
+  {
+    "id": 14,
+    "title": "Soshanguve Housing Development Project",
+    "client": "Gauteng Provincial Government",
+    "description": "145 house construction project in Soshanguve IA including foundation works, wall plating, roof construction, and completion to 95% and 100% standards with feasibility studies and geotechnical investigations.",
+    "duration": "12 months",
+    "value": "R 14,514,452.72",
+    "category": "Housing Construction",
+    "completion": "Contract Awarded",
+    "isActive": true,
+    "highlighted": true,
+    "images": [
+      "PNG GREY.png"
+    ]
+  },
+  {
+    "id": 15,
+    "title": "General Building Works Maintenance",
+    "client": "North-West University",
+    "description": "Maintenance of general building works at Potchefstroom Campus including repairs, maintenance, and upgrades on an 'as and when' basis for a 12-month period with possible extensions.",
+    "duration": "12 months (renewable)",
+    "value": "Contract Value - As Required",
+    "category": "Building Maintenance",
+    "completion": "Contract Active",
+    "isActive": true,
+    "images": [
+      "PNG GREY.png"
+    ]
+  },
+  {
+    "id": 16,
+    "title": "KZN Schools Infrastructure Project",
+    "client": "Imvula Trust",
+    "description": "School infrastructure development and maintenance project in KwaZulu-Natal province focusing on educational facility improvements.",
+    "duration": "TBD",
+    "value": "TBD",
+    "category": "Education Infrastructure",
+    "completion": "Contract Awarded",
+    "isActive": true,
+    "images": [
+      "PNG GREY.png"
+    ]
   }
 ]

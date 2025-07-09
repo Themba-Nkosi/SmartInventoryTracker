@@ -106,8 +106,6 @@ const ContactSection: React.FC = () => {
                 
               </div>
             </div>
-            
-
           </div>
           
           <div>
