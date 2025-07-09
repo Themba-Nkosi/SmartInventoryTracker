@@ -88,7 +88,7 @@ const ContactSection: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="font-bold mb-1">Email</h4>
-                    <p>sksbus@gmail.com</p>
+                    <p>info@sksbusiness.co.za</p>
                   </div>
                 </div>
                 
