@@ -103,16 +103,7 @@ const ContactSection: React.FC = () => {
                   </div>
                 </div>
                 
-                <div className="flex items-start">
-                  <div className="mr-4 bg-[#F37022] rounded-full p-3 text-white flex items-center justify-center">
-                    <Building className="h-5 w-5" />
-                  </div>
-                  <div>
-                    <h4 className="font-bold mb-1">Branch Offices</h4>
-                    <p className="mb-2"><strong>Mpumalanga:</strong> 1 De Jager Street, Volkrust, 2470</p>
-                    <p><strong>North West:</strong> 195 Thabo Mbeki Street, Rustenburg, 0302</p>
-                  </div>
-                </div>
+                
               </div>
             </div>
             
