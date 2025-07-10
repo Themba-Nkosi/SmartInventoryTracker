@@ -289,22 +289,64 @@
 }
 
 /* Client Logos Scrolling Animation */
+/* Smooth infinite scroll carousel */
+.logos-carousel {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+  width: 100%;
+  padding: 20px 0;
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 5%,
+    black 95%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    black 5%,
+    black 95%,
+    transparent 100%
+  );
+}
+
 .logos-scroll-container {
   display: flex;
-  animation: scroll 30s linear infinite;
+  animation: smoothScroll 60s linear infinite;
+  width: fit-content;
+  will-change: transform;
+}
+
+.logos-scroll-container:hover {
+  animation-play-state: paused;
 }
 
 .logos-scroll {
   display: flex;
   flex-shrink: 0;
+  align-items: center;
+  gap: 24px;
 }
 
-@keyframes scroll {
+@keyframes smoothScroll {
   0% {
     transform: translateX(0);
   }
   100% {
-    transform: translateX(-100%);
+    transform: translateX(-50%);
+  }
+}
+
+/* Responsive adjustments for mobile */
+@media (max-width: 768px) {
+  .logos-scroll-container {
+    animation: smoothScroll 45s linear infinite;
+  }
+  
+  .logos-scroll {
+    gap: 16px;
   }
 }
 

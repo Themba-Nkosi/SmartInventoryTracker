@@ -14,6 +14,11 @@ import healthLogo from "@assets/download.jpg";
 import growthpointLogo from "@assets/growthpoint_logo-300x300.jpg";
 import goldFieldsLogo from "@assets/Gold_Fields_logo.svg.png";
 import nwuLogo from "@assets/SAGEA_affiliate-logos28-1536x828.png";
+import mvulaTrustLogo from "@assets/mvulatrust-logo.b2a2681b.png";
+import cidbLogo from "@assets/CIDB_LogoCMYK-1-ozigeds7qcyubbyessmsx5sq70zcosh4zu79lb5w1c_1751449560630.png";
+import psiraLogo from "@assets/PSIRAVerticallogo_1751449560631.png";
+import nhbrcLogo from "@assets/nhbrc-160238_1751449560630.png";
+import dolLogo from "@assets/dol_1751449560629.jpg";
 
 interface ClientLogoProps {
   logo: string;
@@ -23,11 +28,11 @@ interface ClientLogoProps {
 const ClientLogo: React.FC<ClientLogoProps> = ({ logo, alt }) => {
   return (
     <div className="flex-shrink-0">
-      <div className="bg-white p-4 rounded-lg shadow-md w-48 h-28 flex items-center justify-center mx-4">
+      <div className="bg-white p-4 md:p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 w-40 h-24 md:w-52 md:h-32 flex items-center justify-center">
         <img 
           src={logo} 
           alt={alt}
-          className="max-w-full max-h-full object-contain"
+          className="max-w-full max-h-full object-contain filter grayscale hover:grayscale-0 transition-all duration-300"
         />
       </div>
     </div>
@@ -48,7 +53,12 @@ const ClientsSection: React.FC = () => {
     { logo: healthLogo, alt: "Department of Health SA" },
     { logo: growthpointLogo, alt: "Growthpoint Properties" },
     { logo: goldFieldsLogo, alt: "Gold Fields Limited" },
-    { logo: nwuLogo, alt: "North-West University" }
+    { logo: nwuLogo, alt: "North-West University" },
+    { logo: mvulaTrustLogo, alt: "Imvula Trust" },
+    { logo: cidbLogo, alt: "Construction Industry Development Board" },
+    { logo: psiraLogo, alt: "Private Security Industry Regulatory Authority" },
+    { logo: nhbrcLogo, alt: "National Home Builders Registration Council" },
+    { logo: dolLogo, alt: "Department of Labour" }
   ];
 
   return (
@@ -59,7 +69,7 @@ const ClientsSection: React.FC = () => {
           <p className="max-w-3xl mx-auto text-lg">Trusted by leading organizations across South Africa.</p>
         </div>
         
-        <div className="relative overflow-hidden">
+        <div className="logos-carousel">
           <div className="logos-scroll-container">
             <div className="logos-scroll">
               {clients.map((client, index) => (
