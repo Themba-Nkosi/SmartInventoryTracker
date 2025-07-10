@@ -2,6 +2,7 @@ import React from 'react';
 import { TrafficCone, HardHat, Zap, Wrench, Leaf } from 'lucide-react';
 import civilWorksImage from "@assets/image_1752155439519.png";
 import buildingWorksImage from "@assets/image_1752155678688.png";
+import electricalWorksImage from "@assets/image_1752155852091.png";
 
 interface ServiceCardProps {
   title: string;
@@ -59,7 +60,7 @@ const ServicesSection: React.FC = () => {
       title: "Electrical Services",
       description: "Electrical maintenance, generator supply, repairs & maintenance, UPS supply & installation, meter audits, major and minor reticulations, HV/MV/LV fault repairs.",
       icon: <Zap className="h-6 w-6 text-white" />,
-      image: "https://images.unsplash.com/photo-1564182842519-8a3b2af3e228?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80"
+      image: electricalWorksImage
     },
     {
       title: "Maintenance Services",
