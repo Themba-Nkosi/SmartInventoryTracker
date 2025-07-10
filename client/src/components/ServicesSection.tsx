@@ -1,6 +1,7 @@
 import React from 'react';
 import { TrafficCone, HardHat, Zap, Wrench, Leaf } from 'lucide-react';
 import civilWorksImage from "@assets/image_1752155439519.png";
+import buildingWorksImage from "@assets/image_1752155678688.png";
 
 interface ServiceCardProps {
   title: string;
@@ -52,7 +53,7 @@ const ServicesSection: React.FC = () => {
       title: "General Building",
       description: "Building maintenance, refurbishments and upgrades including painting, tiling, carpeting, glazing, roof waterproofing, plastering, and partitions.",
       icon: <HardHat className="h-6 w-6 text-white" />,
-      image: "https://images.unsplash.com/photo-1541888946425-d81bb19240f5?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80"
+      image: buildingWorksImage
     },
     {
       title: "Electrical Services",
