@@ -4,6 +4,7 @@ import civilWorksImage from "@assets/image_1752155439519.png";
 import buildingWorksImage from "@assets/image_1752155678688.png";
 import electricalWorksImage from "@assets/image_1752155852091.png";
 import vegetationWorksImage from "@assets/image_1752156025955.png";
+import maintenanceWorksImage from "@assets/image_1752156273322.png";
 
 interface ServiceCardProps {
   title: string;
@@ -67,7 +68,7 @@ const ServicesSection: React.FC = () => {
       title: "Maintenance Services",
       description: "Comprehensive maintenance solutions including plumbing, electrical, metalwork, balustrades, burglar proofing, ceiling installations, and general facility upkeep.",
       icon: <Wrench className="h-6 w-6 text-white" />,
-      image: "https://images.unsplash.com/photo-1581578731548-c64695cc6952?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80"
+      image: maintenanceWorksImage
     },
     {
       title: "Vegetation Management",

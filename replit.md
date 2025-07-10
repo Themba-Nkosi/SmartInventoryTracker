@@ -130,6 +130,10 @@ SKS Business Solutions is a comprehensive full-stack web application built for a
 
 ```
 Changelog:
+- July 10, 2025. Enhanced client logo carousel with smooth infinite scroll
+- July 10, 2025. Replaced all service images with authentic project photos
+- July 10, 2025. Updated PSIRA logo across all sections with official version
+- July 10, 2025. Added three new authentic projects from company documents
 - June 14, 2025. Initial setup
 ```
 
