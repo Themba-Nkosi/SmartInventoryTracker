@@ -3,6 +3,7 @@ import { TrafficCone, HardHat, Zap, Wrench, Leaf } from 'lucide-react';
 import civilWorksImage from "@assets/image_1752155439519.png";
 import buildingWorksImage from "@assets/image_1752155678688.png";
 import electricalWorksImage from "@assets/image_1752155852091.png";
+import vegetationWorksImage from "@assets/image_1752156025955.png";
 
 interface ServiceCardProps {
   title: string;
@@ -72,7 +73,7 @@ const ServicesSection: React.FC = () => {
       title: "Vegetation Management",
       description: "Professional vegetation management, bush clearing, grass cutting, tree felling, landscaping, slope protection, and installation of guardrails and fencing.",
       icon: <Leaf className="h-6 w-6 text-white" />,
-      image: "https://images.unsplash.com/photo-1605117882932-f9e32b03fea9?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80"
+      image: vegetationWorksImage
     }
   ];
 
