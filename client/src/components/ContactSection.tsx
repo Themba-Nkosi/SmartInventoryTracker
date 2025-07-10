@@ -78,7 +78,6 @@ const ContactSection: React.FC = () => {
                   <div>
                     <h4 className="font-bold mb-1">Phone</h4>
                     <p>011 674-0922</p>
-                    <p className="text-sm text-gray-600">Cell: 065 809-6249</p>
                   </div>
                 </div>
                 
