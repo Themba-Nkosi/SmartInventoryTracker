@@ -83,28 +83,20 @@ const Footer: React.FC = () => {
           </div>
           
           <div>
-            <h3 className="text-xl font-bold font-montserrat mb-4">Our Offices</h3>
-            <ul className="space-y-3 text-sm">
-              <li>
-                <strong>Gauteng (Head Office)</strong><br />
-                Florida, Johannesburg
-              </li>
-              <li>
-                <strong>Mpumalanga</strong><br />
-                Volksrust
-              </li>
-              <li>
-                <strong>North West</strong><br />
-                Rustenburg
-              </li>
+            <h3 className="text-xl font-bold font-montserrat mb-4">Our Office</h3>
+            <ul className="space-y-2 text-sm">
+              <li><strong>Head Office - Gauteng</strong></li>
+              <li>1 Frans Venter Street</li>
+              <li>C/O Eitemal Avenue, Florida, 1709</li>
             </ul>
           </div>
           
           <div>
             <h3 className="text-xl font-bold font-montserrat mb-4">Contact</h3>
             <ul className="space-y-2 text-sm">
-              <li>011 047-0455</li>
-              <li>sksbus@gmail.com</li>
+              <li>011 674-0922</li>
+              <li>Cell: 065 809-6249</li>
+              <li>info@sksbusiness.co.za</li>
             </ul>
           </div>
         </div>
