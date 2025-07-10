@@ -19,6 +19,7 @@ import cidbLogo from "@assets/CIDB_LogoCMYK-1-ozigeds7qcyubbyessmsx5sq70zcosh4zu
 import psiraLogo from "@assets/PSIRA_1752155046186.png";
 import nhbrcLogo from "@assets/nhbrc-160238_1751449560630.png";
 import dolLogo from "@assets/dol_1751449560629.jpg";
+import transnetLogo from "@assets/Transnet_logo.svg_1752156570052.png";
 
 interface ClientLogoProps {
   logo: string;
@@ -58,7 +59,8 @@ const ClientsSection: React.FC = () => {
     { logo: cidbLogo, alt: "Construction Industry Development Board" },
     { logo: psiraLogo, alt: "Private Security Industry Regulatory Authority" },
     { logo: nhbrcLogo, alt: "National Home Builders Registration Council" },
-    { logo: dolLogo, alt: "Department of Labour" }
+    { logo: dolLogo, alt: "Department of Labour" },
+    { logo: transnetLogo, alt: "Transnet SOC Ltd" }
   ];
 
   return (
