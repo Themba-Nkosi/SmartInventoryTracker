@@ -95,7 +95,6 @@ const Footer: React.FC = () => {
             <h3 className="text-xl font-bold font-montserrat mb-4">Contact</h3>
             <ul className="space-y-2 text-sm">
               <li>011 674-0922</li>
-              <li>Cell: 065 809-6249</li>
               <li>info@sksbusiness.co.za</li>
             </ul>
           </div>

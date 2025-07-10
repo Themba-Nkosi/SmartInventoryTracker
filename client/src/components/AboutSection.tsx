@@ -48,63 +48,61 @@ const AboutSection: React.FC = () => {
           </div>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
-          <div>
-            <img 
-              src={aboutImage} 
-              alt="SKS Business Solutions - About Us" 
-              className="rounded-lg shadow-lg w-full h-auto"
-            />
-          </div>
+        <div className="mb-12">
+          <img 
+            src={aboutImage} 
+            alt="SKS Business Solutions - About Us" 
+            className="rounded-lg shadow-lg w-full h-96 object-cover"
+          />
+        </div>
+        
+        <div>
+          <h3 className="text-2xl font-bold font-montserrat mb-4">Our Mission</h3>
+          <p className="text-lg mb-6 italic">"To Work Safe, Flawlessly, Clean and Provide Quality Workmanship by Using SABS Approved Material and Skilled Personnel Always."</p>
           
-          <div>
-            <h3 className="text-2xl font-bold font-montserrat mb-4">Our Mission</h3>
-            <p className="text-lg mb-6 italic">"To Work Safe, Flawlessly, Clean and Provide Quality Workmanship by Using SABS Approved Material and Skilled Personnel Always."</p>
+          <h3 className="text-2xl font-bold font-montserrat mb-4">Our Vision</h3>
+          <p className="text-lg mb-6">To be a Preferred Service Provider and a Power House in General and Maintenance, Civil, Electrical and Construction Both in the Private and Public Sector.</p>
+          
+          <h3 className="text-2xl font-bold font-montserrat mb-4">Our Legacy</h3>
+          <p className="mb-6">
+            Founded in June 2005 by the late Siphiwe Zwane in the township of Soweto, SKS Business Solutions has grown from humble beginnings to become a trusted name in construction and maintenance services. Now led by Zama Zwane, who worked closely with her father since inception, we continue to honor his legacy while maintaining our family-owned values and commitment to excellence.
+          </p>
+          
+          <h3 className="text-2xl font-bold font-montserrat mb-4">Our Commitment to Empowerment</h3>
+          <p className="mb-6">
+            As a 100% black-owned, township-based company, SKS demonstrates that disability is not a barrier to success. We proudly employ women, youth, and persons with disabilities, having created over 500 jobs since our inception while contributing to township and rural economy revitalization.
+          </p>
+          
+          <div className="space-y-6">
+            <h3 className="text-2xl font-bold font-montserrat mb-4">Our Core Values</h3>
             
-            <h3 className="text-2xl font-bold font-montserrat mb-4">Our Vision</h3>
-            <p className="text-lg mb-6">To be a Preferred Service Provider and a Power House in General and Maintenance, Civil, Electrical and Construction Both in the Private and Public Sector.</p>
-            
-            <h3 className="text-2xl font-bold font-montserrat mb-4">Our Legacy</h3>
-            <p className="mb-6">
-              Founded in June 2005 by the late Siphiwe Zwane in the township of Soweto, SKS Business Solutions has grown from humble beginnings to become a trusted name in construction and maintenance services. Now led by Zama Zwane, who worked closely with her father since inception, we continue to honor his legacy while maintaining our family-owned values and commitment to excellence.
-            </p>
-            
-            <h3 className="text-2xl font-bold font-montserrat mb-4">Our Commitment to Empowerment</h3>
-            <p className="mb-6">
-              As a 100% black-owned, township-based company, SKS demonstrates that disability is not a barrier to success. We proudly employ women, youth, and persons with disabilities, having created over 500 jobs since our inception while contributing to township and rural economy revitalization.
-            </p>
-            
-            <div className="space-y-6">
-              <h3 className="text-2xl font-bold font-montserrat mb-4">Our Core Values</h3>
-              
-              <div className="flex items-start">
-                <div className="mr-4 mt-1 bg-[#F37022] rounded-full p-2 text-white">
-                  <Heart className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="text-xl font-bold font-montserrat mb-1">Care</h4>
-                  <p>Make Things Better</p>
-                </div>
+            <div className="flex items-start">
+              <div className="mr-4 mt-1 bg-[#F37022] rounded-full p-2 text-white">
+                <Heart className="h-5 w-5" />
               </div>
-              
-              <div className="flex items-start">
-                <div className="mr-4 mt-1 bg-[#F37022] rounded-full p-2 text-white">
-                  <Handshake className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="text-xl font-bold font-montserrat mb-1">Honour</h4>
-                  <p>Keep Your Word</p>
-                </div>
+              <div>
+                <h4 className="text-xl font-bold font-montserrat mb-1">Care</h4>
+                <p>Make Things Better</p>
               </div>
-              
-              <div className="flex items-start">
-                <div className="mr-4 mt-1 bg-[#F37022] rounded-full p-2 text-white">
-                  <Zap className="h-5 w-5" />
-                </div>
-                <div>
-                  <h4 className="text-xl font-bold font-montserrat mb-1">Impact</h4>
-                  <p>Perform in the Best Way</p>
-                </div>
+            </div>
+            
+            <div className="flex items-start">
+              <div className="mr-4 mt-1 bg-[#F37022] rounded-full p-2 text-white">
+                <Handshake className="h-5 w-5" />
+              </div>
+              <div>
+                <h4 className="text-xl font-bold font-montserrat mb-1">Honour</h4>
+                <p>Keep Your Word</p>
+              </div>
+            </div>
+            
+            <div className="flex items-start">
+              <div className="mr-4 mt-1 bg-[#F37022] rounded-full p-2 text-white">
+                <Zap className="h-5 w-5" />
+              </div>
+              <div>
+                <h4 className="text-xl font-bold font-montserrat mb-1">Impact</h4>
+                <p>Perform in the Best Way</p>
               </div>
             </div>
           </div>
