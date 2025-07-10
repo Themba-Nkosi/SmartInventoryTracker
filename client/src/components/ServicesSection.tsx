@@ -1,5 +1,6 @@
 import React from 'react';
 import { TrafficCone, HardHat, Zap, Wrench, Leaf } from 'lucide-react';
+import civilWorksImage from "@assets/image_1752155439519.png";
 
 interface ServiceCardProps {
   title: string;
@@ -45,7 +46,7 @@ const ServicesSection: React.FC = () => {
       title: "Civil Works",
       description: "Earthworks, road construction, storm water, water and sewer reticulation including culverts, bridges, foundations and slabs.",
       icon: <TrafficCone className="h-6 w-6 text-white" />,
-      image: "https://images.unsplash.com/photo-1504307651254-35680f356dfd?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&q=80"
+      image: civilWorksImage
     },
     {
       title: "General Building",
