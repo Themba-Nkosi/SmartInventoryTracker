@@ -16,7 +16,7 @@ import goldFieldsLogo from "@assets/Gold_Fields_logo.svg.png";
 import nwuLogo from "@assets/SAGEA_affiliate-logos28-1536x828.png";
 import mvulaTrustLogo from "@assets/mvulatrust-logo.b2a2681b.png";
 import cidbLogo from "@assets/CIDB_LogoCMYK-1-ozigeds7qcyubbyessmsx5sq70zcosh4zu79lb5w1c_1751449560630.png";
-import psiraLogo from "@assets/PSIRAVerticallogo_1751449560631.png";
+import psiraLogo from "@assets/PSIRA_1752155046186.png";
 import nhbrcLogo from "@assets/nhbrc-160238_1751449560630.png";
 import dolLogo from "@assets/dol_1751449560629.jpg";
 
