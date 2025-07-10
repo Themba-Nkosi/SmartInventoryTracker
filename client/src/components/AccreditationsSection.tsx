@@ -2,7 +2,7 @@ import React from 'react';
 import dolLogo from '@assets/dol_1751449560629.jpg';
 import cidbLogo from '@assets/CIDB_LogoCMYK-1-ozigeds7qcyubbyessmsx5sq70zcosh4zu79lb5w1c_1751449560630.png';
 import nhbrcLogo from '@assets/nhbrc-160238_1751449560630.png';
-import psiraLogo from '@assets/PSIRAVerticallogo_1751449560631.png';
+import psiraLogo from '@assets/PSIRA_1752155046186.png';
 
 const AccreditationsSection: React.FC = () => {
   return (
