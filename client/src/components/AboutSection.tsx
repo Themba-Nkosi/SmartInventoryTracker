@@ -52,7 +52,7 @@ const AboutSection: React.FC = () => {
           <img 
             src={aboutImage} 
             alt="SKS Business Solutions - About Us" 
-            className="rounded-lg shadow-lg w-full h-96 object-cover"
+            className="rounded-lg shadow-lg w-full h-96 object-contain"
           />
         </div>
         
