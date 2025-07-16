@@ -1,0 +1,214 @@
+[
+  {
+    "id": 1,
+    "title": "De-densification of Hostels and Informal Settlements",
+    "client": "Johannesburg Social Housing Company (JOSHCO)",
+    "description": "Appointment of a contractor for the de-densification of hostels and informal settlements at 2077 Roosevelt Street, Alexandra (Region E).",
+    "duration": "24 months",
+    "value": "R 193,048,253.82",
+    "category": "Infrastructure",
+    "images": [
+      "square_jos.jpg"
+    ],
+    "completion": "Awarded"
+  },
+  {
+    "id": 2,
+    "title": "Grain Elevator Substations Refurbishment",
+    "client": "Transnet Port Terminals",
+    "description": "Refurbishment of the grain elevator substations at the East London multi-purpose terminal for Transnet SOC Ltd.",
+    "duration": "12 months",
+    "value": "R 25,726,087.56",
+    "category": "Electrical Infrastructure",
+    "images": [
+      "telkom-logo.webp"
+    ],
+    "completion": "Awarded"
+  },
+  {
+    "id": 3,
+    "title": "Building Mechanical and Electrical Infrastructure",
+    "client": "Eastern Cape Development Corporation",
+    "description": "Refurbishment of building mechanical and electrical infrastructure (Leteketa SKSJV) at The Dimbaza facility.",
+    "duration": "18 months",
+    "value": "R 17,644,178.26",
+    "category": "Electrical Maintenance",
+    "images": [
+      "eskom-logo_orig.png"
+    ],
+    "completion": "Completed"
+  },
+  {
+    "id": 4,
+    "title": "Emergency Waterproofing and Concrete Works",
+    "client": "Infrastructure Development (Steve Biko Hospital)",
+    "description": "Emergency contractor for waterproofing of roofs and concrete slab at Steve Biko Hospital.",
+    "duration": "6 months",
+    "value": "R 2,500,000.00",
+    "category": "Building Maintenance",
+    "images": [
+      "PNG GREY.png"
+    ],
+    "completion": "Completed"
+  },
+  {
+    "id": 5,
+    "title": "Repainting Electrical Switchgear Rooms",
+    "client": "Infrastructure Development (George Mukhari Hospital)",
+    "description": "Repainting of electrical switchgear rooms and replacement of doors at George Mukhari Hospital.",
+    "duration": "4 months",
+    "value": "R 2,818,198.86",
+    "category": "Electrical Maintenance",
+    "images": [
+      "PNG GREY.png"
+    ],
+    "completion": "Completed"
+  },
+  {
+    "id": 6,
+    "title": "Chiller Maintenance and Filter Replacement",
+    "client": "Infrastructure Development (Kalafong Hospital)",
+    "description": "Maintenance of all chillers, packaged units, AHU and replacement of filters for 2023/2024 at Kalafong Hospital.",
+    "duration": "12 months",
+    "value": "R 2,636,829.79",
+    "category": "HVAC Maintenance",
+    "images": [
+      "PNG GREY.png"
+    ],
+    "completion": "Completed"
+  },
+  {
+    "id": 7,
+    "title": "Grass Cutting and Vegetation Management",
+    "client": "ACSA (OR Tambo International Airport)",
+    "description": "Comprehensive grass cutting and vegetation management services at OR Tambo International Airport.",
+    "duration": "24 months",
+    "value": "R 2,733,276.00",
+    "category": "Landscaping",
+    "images": [
+      "PNG GREY.png"
+    ],
+    "completion": "Completed"
+  },
+  {
+    "id": 8,
+    "title": "Air Handling Unit Refurbishment",
+    "client": "Infrastructure Development (CMJAH)",
+    "description": "Replacement of ducting and refurbishment of air handling unit at auditorium roof in Charlotte Maxeke Johannesburg Academic Hospital.",
+    "duration": "8 months",
+    "value": "R 2,285,570.38",
+    "category": "HVAC Systems",
+    "images": [
+      "PNG GREY.png"
+    ],
+    "completion": "Completed"
+  },
+  {
+    "id": 9,
+    "title": "Waterproofing and Minor Renovations",
+    "client": "Infrastructure Development (Johan Heyns CHC)",
+    "description": "Waterproofing the slab and minor renovations at Johan Heyns Community Health Centre.",
+    "duration": "6 months",
+    "value": "R 1,882,692.50",
+    "category": "Building Maintenance",
+    "images": [
+      "PNG GREY.png"
+    ],
+    "completion": "Completed"
+  },
+  {
+    "id": 10,
+    "title": "Electrical Installation and Theater Electronics",
+    "client": "Infrastructure Development (George Mukhari Hospital)",
+    "description": "Installation of 6x industrial electrical socket outlets, light fittings, theater electronic doors, UPS, and nurses call systems.",
+    "duration": "6 months",
+    "value": "R 1,750,337.40",
+    "category": "Electrical Installation",
+    "images": [
+      "PNG GREY.png"
+    ],
+    "completion": "Completed"
+  },
+  {
+    "id": 11,
+    "title": "Supply and Installation of Mobile Classroom Units",
+    "client": "Gauteng Department of Education",
+    "description": "Supply and installation of mobile classroom units for educational facilities across Gauteng province.",
+    "duration": "8 months",
+    "value": "R 871,198.10",
+    "category": "Education Infrastructure",
+    "images": [
+      "PNG GREY.png"
+    ],
+    "completion": "Completed"
+  },
+  {
+    "id": 12,
+    "title": "Chiller Compressor Replacement",
+    "client": "Infrastructure Development (Sebokeng Hospital)",
+    "description": "Replacement of 3 chiller compressors at Sebokeng Hospital to maintain optimal cooling systems.",
+    "duration": "3 months",
+    "value": "R 800,000.00",
+    "category": "HVAC Maintenance",
+    "images": [
+      "PNG GREY.png"
+    ],
+    "completion": "Completed"
+  },
+  {
+    "id": 13,
+    "title": "Hospital HVAC Upgrade",
+    "client": "Department of Health",
+    "description": "Complete overhaul of hospital heating, ventilation, and air conditioning systems",
+    "duration": "8 months",
+    "value": "R 3,500,000",
+    "category": "HVAC Systems",
+    "completion": "In Progress",
+    "isActive": true,
+    "images": [
+      "PNG GREY.png"
+    ]
+  },
+  {
+    "id": 14,
+    "title": "Soshanguve Housing Development Project",
+    "client": "Gauteng Provincial Government",
+    "description": "145 house construction project in Soshanguve IA including foundation works, wall plating, roof construction, and completion to 95% and 100% standards with feasibility studies and geotechnical investigations.",
+    "duration": "12 months",
+    "value": "R 14,514,452.72",
+    "category": "Housing Construction",
+    "completion": "Contract Awarded",
+    "isActive": true,
+    "images": [
+      "PNG GREY.png"
+    ]
+  },
+  {
+    "id": 15,
+    "title": "General Building Works Maintenance",
+    "client": "North-West University",
+    "description": "Maintenance of general building works at Potchefstroom Campus including repairs, maintenance, and upgrades on an 'as and when' basis for a 12-month period with possible extensions.",
+    "duration": "12 months (renewable)",
+    "value": "Contract Value - As Required",
+    "category": "Building Maintenance",
+    "completion": "Contract Active",
+    "isActive": true,
+    "images": [
+      "PNG GREY.png"
+    ]
+  },
+  {
+    "id": 16,
+    "title": "KZN Schools Infrastructure Project",
+    "client": "Imvula Trust",
+    "description": "School infrastructure development and maintenance project in KwaZulu-Natal province focusing on educational facility improvements.",
+    "duration": "TBD",
+    "value": "TBD",
+    "category": "Education Infrastructure",
+    "completion": "Contract Awarded",
+    "isActive": true,
+    "images": [
+      "PNG GREY.png"
+    ]
+  }
+]
