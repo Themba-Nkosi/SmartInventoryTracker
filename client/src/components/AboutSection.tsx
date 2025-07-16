@@ -70,7 +70,7 @@ const AboutSection: React.FC = () => {
           
           <h3 className="text-2xl font-bold font-montserrat mb-4">Our Commitment to Empowerment</h3>
           <p className="mb-6">
-            As a 100% black-owned, township-based company, SKS demonstrates that disability is not a barrier to success. We proudly employ women, youth, and persons with disabilities, having created over 500 jobs since our inception while contributing to township and rural economy revitalization.
+            As a 100% black-owned, township-based company, SKS demonstrates that disability is not a barrier to success. We proudly employ women, youth, and persons with disabilities, having created over 100 jobs since our inception while contributing to township and rural economy revitalization.
           </p>
           
           <div className="space-y-6">

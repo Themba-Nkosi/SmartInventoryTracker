@@ -1,0 +1,42 @@
+# SKS Business Solutions CMS - Apache Configuration
+
+# Enable URL Rewriting
+RewriteEngine On
+
+# Security: Block access to config files
+<FilesMatch "config\.php">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Security: Block access to content directory browsing
+Options -Indexes
+
+# Security: Block access to .json files (content files)
+<FilesMatch "\.json$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# PHP Settings
+php_value upload_max_filesize 10M
+php_value post_max_size 10M
+php_value memory_limit 256M
+
+# Error handling for production
+php_flag display_errors Off
+php_flag log_errors On
+
+# Cache static files
+<FilesMatch "\.(css|js|png|jpg|jpeg|gif|ico|svg)$">
+    ExpiresActive On
+    ExpiresDefault "access plus 1 month"
+    Header append Cache-Control "public"
+</FilesMatch>
+
+# Redirect admin to login page if not authenticated
+RedirectMatch 301 ^/admin/?$ /admin/login.php
+
+# Custom error pages
+ErrorDocument 404 /404.php
+ErrorDocument 500 /500.php
