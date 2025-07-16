@@ -258,15 +258,23 @@ const fallbackProjects = [
 ];
 
 const ProjectsSection: React.FC = () => {
-  // Fetch projects from our CMS API
-  const { data: projects, isLoading, error } = useQuery<any[]>({
+  // First try CMS API, then fallback to public API
+  const { data: cmsProjects, isLoading: cmsLoading } = useQuery<any[]>({
     queryKey: ['/api/cms/projects'],
     retry: 1
   });
 
-  // If projects data is loading or there's an error, use the fallback data
-  // Ensure we have an array of projects
-  const projectsToDisplay = Array.isArray(projects) ? projects : fallbackProjects;
+  const { data: publicProjects, isLoading: publicLoading } = useQuery<any[]>({
+    queryKey: ['/api/public/projects'],
+    enabled: !cmsProjects && !cmsLoading // Only fetch if CMS fails
+  });
+
+  // Use CMS projects if available, otherwise use public API, finally fallback to hardcoded data
+  const projectsToDisplay = Array.isArray(cmsProjects) ? cmsProjects : 
+                            Array.isArray(publicProjects) ? publicProjects : 
+                            fallbackProjects;
+  
+  const isLoading = cmsLoading || publicLoading;
 
   return (
     <section id="projects" className="py-16 md:py-24 bg-white">
