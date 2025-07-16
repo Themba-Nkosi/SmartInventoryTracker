@@ -17,7 +17,7 @@ const ImpactSection: React.FC = () => {
       entries.forEach(entry => {
         if (entry.isIntersecting && !hasAnimated.current) {
           hasAnimated.current = true;
-          animateValue(0, 500, 2000);
+          animateValue(0, 100, 2000);
         }
       });
     };
