@@ -50,7 +50,7 @@ const Header: React.FC = () => {
             <img 
               src={sksIcon} 
               alt="SKS Business Solutions" 
-              className="h-20 w-auto" 
+              className="h-16 w-auto" 
             />
           </Link>
         </div>
