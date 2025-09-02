@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
-import sksIcon from '@assets/PNG HORIZONTAL_1756823267150.png';
+import sksIcon from '@assets/sks now_1756824847426.png';
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
