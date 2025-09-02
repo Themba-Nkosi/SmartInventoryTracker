@@ -99,16 +99,20 @@ Redeploy your backend after this change.
 
 ## Part 3: Database Setup
 
-### Option A: Neon Database (Recommended)
+### Supabase Database Setup (Recommended)
 
-1. Go to [Neon.tech](https://neon.tech) and create account
+1. Go to [Supabase.com](https://supabase.com) and create account
 2. Create a new project
-3. Copy the connection string
-4. Update `DATABASE_URL` in your Render environment variables
+3. Go to Settings → Database
+4. Copy the connection string from "Connection pooling"
+5. Replace `[YOUR-PASSWORD]` with your database password
+6. Update `DATABASE_URL` in your Render environment variables
 
-### Option B: Other PostgreSQL Provider
+**Important**: Use the Transaction pooler connection string, not the Session pooler.
 
-Use any PostgreSQL provider (Railway, Supabase, PlanetScale, etc.) and update the `DATABASE_URL`.
+### Alternative PostgreSQL Providers
+
+You can also use Railway, Neon, or any other PostgreSQL provider and update the `DATABASE_URL`.
 
 ## Part 4: Admin Panel Access
 
@@ -212,7 +216,7 @@ Frontend (cPanel):
 
 - **Render**: Free tier (can upgrade for better performance)
 - **cPanel Hosting**: Your existing hosting cost
-- **Database**: Neon free tier (3GB storage)
+- **Database**: Supabase free tier (500MB storage, 2 projects)
 - **Total**: $0-5/month depending on usage
 
 ## Security Recommendations
