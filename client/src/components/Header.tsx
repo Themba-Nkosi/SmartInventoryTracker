@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
-import sksIcon from '../assets/sks-logo.png';
+import sksIcon from '@assets/PNG HORIZONTAL_1756823267150.png';
 
 const Header: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -50,7 +50,7 @@ const Header: React.FC = () => {
             <img 
               src={sksIcon} 
               alt="SKS Business Solutions" 
-              className="h-16 w-auto" 
+              className="h-12 w-auto" 
             />
           </Link>
         </div>
