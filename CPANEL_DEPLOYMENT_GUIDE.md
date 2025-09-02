@@ -86,7 +86,7 @@ public_html/
 
 1. **Frontend**: Visit `https://your-domain.com`
 2. **API**: Visit `https://your-domain.com/api/public/projects`
-3. **Admin**: Visit `https://your-domain.com/admin` (admin/admin123)
+3. **Admin**: Visit `https://your-domain.com/admin` (admin/SKS@2025!Admin)
 4. **Health**: Visit `https://your-domain.com/api/health`
 
 ## Important cPanel Configuration

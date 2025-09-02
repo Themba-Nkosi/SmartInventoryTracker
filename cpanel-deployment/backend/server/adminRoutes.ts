@@ -75,6 +75,39 @@ router.post("/login", async (req: Request, res: Response) => {
   }
 });
 
+// Change password route
+router.post("/change-password", isAdmin, async (req: Request, res: Response) => {
+  try {
+    const { currentPassword, newPassword } = req.body;
+    
+    if (!currentPassword || !newPassword) {
+      return res.status(400).json({ error: "Current password and new password are required" });
+    }
+    
+    const username = req.session?.user?.username;
+    if (!username) {
+      return res.status(401).json({ error: "No active session" });
+    }
+    
+    // Verify current password
+    const user = await storage.validateUserCredentials(username, currentPassword);
+    if (!user) {
+      return res.status(401).json({ error: "Current password is incorrect" });
+    }
+    
+    // Update to new password
+    const updatedUser = await storage.updateUserPassword(username, newPassword);
+    if (!updatedUser) {
+      return res.status(500).json({ error: "Failed to update password" });
+    }
+    
+    res.json({ success: true, message: "Password updated successfully" });
+  } catch (error) {
+    console.error("Change password error:", error);
+    res.status(500).json({ error: "Server error occurred" });
+  }
+});
+
 // Admin logout
 router.post("/logout", (req: Request, res: Response) => {
   req.session.destroy((err) => {

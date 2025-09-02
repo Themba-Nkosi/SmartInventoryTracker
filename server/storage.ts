@@ -25,6 +25,7 @@ export interface IStorage {
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
   validateUserCredentials(username: string, password: string): Promise<User | null>;
+  updateUserPassword(username: string, newPassword: string): Promise<User | null>;
   
   // Contact submissions methods
   createContactSubmission(submission: InsertContactSubmission): Promise<ContactSubmission>;
@@ -75,6 +76,14 @@ export class DatabaseStorage implements IStorage {
       return null;
     }
     return user;
+  }
+
+  async updateUserPassword(username: string, newPassword: string): Promise<User | null> {
+    const result = await db.update(users)
+      .set({ password: newPassword, updatedAt: new Date() })
+      .where(eq(users.username, username))
+      .returning();
+    return result[0] || null;
   }
 
   // Contact submissions methods

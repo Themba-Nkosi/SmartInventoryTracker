@@ -22,7 +22,7 @@ This is the backend API for SKS Business Solutions CMS.
 - `GET /api/public/projects` - Get all projects
 - `GET /api/public/vacancies` - Get all vacancies
 - `POST /api/contact` - Submit contact form
-- `GET /admin` - Admin panel (admin/admin123)
+- `GET /admin` - Admin panel (admin/SKS@2025!Admin)
 
 ## Database
 

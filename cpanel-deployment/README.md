@@ -36,9 +36,9 @@
 
 - URL: `https://your-domain.com/admin`
 - Username: `admin`
-- Password: `admin123`
+- Password: `SKS@2025!Admin`
 
-**Change the password after first login!**
+**Secure credentials have been set. Change to your preferred password after deployment if needed.**
 
 ## Support
 
