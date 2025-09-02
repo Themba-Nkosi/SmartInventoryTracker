@@ -1,0 +1,19 @@
+# Enable Node.js application
+PassengerEnabled on
+PassengerAppType node
+PassengerAppRoot /home/yourusername/public_html
+PassengerStartupFile dist/index.js
+
+# Redirect all requests to index.js unless they are API calls or static files
+RewriteEngine On
+
+# Don't rewrite API calls
+RewriteRule ^api/ - [L]
+
+# Don't rewrite static files
+RewriteRule ^(.*\.(js|css|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot))$ - [L]
+
+# Rewrite everything else to Node.js app
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . /dist/index.js [L]
