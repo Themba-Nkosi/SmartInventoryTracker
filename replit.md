@@ -22,7 +22,7 @@ SKS Business Solutions is a comprehensive full-stack web application built for a
 - **Authentication**: Custom session-based authentication system
 
 ### Database Strategy
-- **Primary Database**: PostgreSQL via Neon serverless
+- **Primary Database**: PostgreSQL via Supabase
 - **ORM**: Drizzle ORM for type-safe database operations
 - **Schema**: Centralized schema definitions in `shared/schema.ts`
 - **Migrations**: Drizzle Kit for database migrations
@@ -130,6 +130,9 @@ SKS Business Solutions is a comprehensive full-stack web application built for a
 
 ```
 Changelog:
+- September 2, 2025. Configured Supabase database for CMS backend
+- September 2, 2025. Updated header logo with new SKS Business Solutions branding
+- September 2, 2025. Prepared separate frontend-build and backend-render folders for deployment
 - July 10, 2025. Enhanced client logo carousel with smooth infinite scroll
 - July 10, 2025. Replaced all service images with authentic project photos
 - July 10, 2025. Updated PSIRA logo across all sections with official version
