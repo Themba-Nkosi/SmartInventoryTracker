@@ -43,14 +43,14 @@ const Header: React.FC = () => {
 
   return (
     <header className={`fixed w-full bg-[#303030] z-50 transition-shadow duration-300 ${isScrolled ? 'shadow-md' : ''}`}>
-      <div className="container mx-auto px-4 py-6 flex items-center justify-between">
+      <div className="container mx-auto px-4 py-8 flex items-center justify-between">
         {/* Logo */}
         <div className="flex items-center">
           <Link href="/" className="focus:outline-none flex items-center">
             <img 
               src={sksIcon} 
               alt="SKS Business Solutions" 
-              className="h-28 w-auto" 
+              className="h-36 w-auto" 
             />
           </Link>
         </div>
