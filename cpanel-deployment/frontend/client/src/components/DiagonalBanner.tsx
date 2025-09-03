@@ -19,7 +19,7 @@ const DiagonalBanner: React.FC<DiagonalBannerProps> = ({
       <div className="diagonal-banner-top scaffold-pattern">
         <div className="container mx-auto px-4 py-16 md:py-24 text-white">
           {title && (
-            <h2 className="text-3xl md:text-5xl font-bold mb-6 text-[#F37022]">
+            <h2 className="text-3xl md:text-5xl font-bold mb-6 text-[#f47f0e]">
               {title}
             </h2>
           )}

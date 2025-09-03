@@ -55,7 +55,7 @@ const GallerySection: React.FC = () => {
           <h2 className="text-3xl md:text-4xl font-bold text-[#303030] font-montserrat">
             Project Gallery
           </h2>
-          <div className="h-1 w-24 bg-[#F37022] mx-auto my-4 rounded-full"></div>
+          <div className="h-1 w-24 bg-[#f47f0e] mx-auto my-4 rounded-full"></div>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
             Browse our collection of completed projects and work in progress across various sectors.
           </p>
@@ -63,7 +63,7 @@ const GallerySection: React.FC = () => {
 
         <div className="max-w-2xl mx-auto text-center">
           <div className="bg-white p-16 rounded-lg border-2 border-dashed border-gray-300">
-            <div className="text-6xl text-[#F37022] mb-6">
+            <div className="text-6xl text-[#f47f0e] mb-6">
               <FaCamera className="mx-auto" />
             </div>
             <h3 className="text-3xl font-bold text-[#303030] mb-4 font-montserrat">Coming Soon</h3>

@@ -13,15 +13,15 @@
   --card-foreground: 0 0% 19%; /* #303030 */
   --border: 0 0% 85%;
   --input: 0 0% 85%;
-  --primary: 24 90% 54%;
+  --primary: 24 95% 51%;
   --primary-foreground: 0 0% 100%;
   --secondary: 0 0% 85%;
   --secondary-foreground: 0 0% 19%; /* #303030 */
-  --accent: 24 90% 54%;
+  --accent: 24 95% 51%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 84% 60%;
   --destructive-foreground: 0 0% 100%;
-  --ring: 24 90% 54%;
+  --ring: 24 95% 51%;
   --radius: 0.5rem;
 }
 
@@ -36,11 +36,11 @@
   --card-foreground: 0 0% 100%;
   --border: 0 0% 25%; /* #303030 based */
   --input: 0 0% 25%; /* #303030 based */
-  --primary: 24 90% 54%;
+  --primary: 24 95% 51%;
   --primary-foreground: 0 0% 100%;
   --secondary: 0 0% 25%; /* #303030 based */
   --secondary-foreground: 0 0% 100%;
-  --accent: 24 90% 54%;
+  --accent: 24 95% 51%;
   --accent-foreground: 0 0% 100%;
   --destructive: 0 63% 31%;
   --destructive-foreground: 0 0% 100%;
@@ -75,7 +75,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: #F37022;
+  background: #f47f0e;
   opacity: 0.8;
   transform: skewY(-5deg);
   transform-origin: top right;
@@ -374,8 +374,8 @@
   margin-top: -100px; /* Negative margin to ensure seamless connection */
   background: repeating-linear-gradient(
     -45deg,
-    #F37022,
-    #F37022 10px,
+    #f47f0e,
+    #f47f0e 10px,
     #6C3B1C 10px,
     #6C3B1C 20px
   );

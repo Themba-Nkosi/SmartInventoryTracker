@@ -42,7 +42,7 @@ const Footer: React.FC = () => {
               <li>
                 <button 
                   onClick={() => navigateToSection('home')}
-                  className="hover:text-[#F37022] transition-colors text-left"
+                  className="hover:text-[#f47f0e] transition-colors text-left"
                 >
                   Home
                 </button>
@@ -50,7 +50,7 @@ const Footer: React.FC = () => {
               <li>
                 <button 
                   onClick={() => navigateToSection('about')}
-                  className="hover:text-[#F37022] transition-colors text-left"
+                  className="hover:text-[#f47f0e] transition-colors text-left"
                 >
                   About Us
                 </button>
@@ -58,7 +58,7 @@ const Footer: React.FC = () => {
               <li>
                 <button 
                   onClick={() => navigateToSection('services')}
-                  className="hover:text-[#F37022] transition-colors text-left"
+                  className="hover:text-[#f47f0e] transition-colors text-left"
                 >
                   Services
                 </button>
@@ -66,7 +66,7 @@ const Footer: React.FC = () => {
               <li>
                 <button 
                   onClick={() => navigateToSection('projects')}
-                  className="hover:text-[#F37022] transition-colors text-left"
+                  className="hover:text-[#f47f0e] transition-colors text-left"
                 >
                   Projects
                 </button>
@@ -74,7 +74,7 @@ const Footer: React.FC = () => {
               <li>
                 <button 
                   onClick={() => navigateToSection('impact')}
-                  className="hover:text-[#F37022] transition-colors text-left"
+                  className="hover:text-[#f47f0e] transition-colors text-left"
                 >
                   Our Impact
                 </button>
@@ -104,8 +104,8 @@ const Footer: React.FC = () => {
           <div className="flex flex-col md:flex-row justify-between items-center mb-4">
             <p className="text-sm opacity-70">© {new Date().getFullYear()} SKS Business Solutions. All rights reserved.</p>
             <div className="flex space-x-6 mt-4 md:mt-0 text-sm opacity-70">
-              <Link href="/privacy-policy" className="hover:text-[#F37022] transition-colors">Privacy Policy</Link>
-              <Link href="/terms-of-service" className="hover:text-[#F37022] transition-colors">Terms of Service</Link>
+              <Link href="/privacy-policy" className="hover:text-[#f47f0e] transition-colors">Privacy Policy</Link>
+              <Link href="/terms-of-service" className="hover:text-[#f47f0e] transition-colors">Terms of Service</Link>
             </div>
           </div>
           <div className="text-center">
@@ -121,7 +121,7 @@ const Footer: React.FC = () => {
                   href="https://www.welit.co.za" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="text-[#F37022] hover:text-white transition-colors font-medium"
+                  className="text-[#f47f0e] hover:text-white transition-colors font-medium"
                 >
                   WELIT - We Live in Technology
                 </a>

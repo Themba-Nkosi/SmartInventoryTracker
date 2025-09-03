@@ -9,7 +9,7 @@ const LogoMeaningSection: React.FC = () => {
     <section id="brand" className="py-16 md:py-24 bg-[#D9D9D9] bg-opacity-10 scaffold-pattern">
       <div className="container mx-auto px-4 relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-4">Our <span className="text-[#F37022]">Brand Story</span></h2>
+          <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-4">Our <span className="text-[#f47f0e]">Brand Story</span></h2>
           <p className="max-w-3xl mx-auto text-lg">
             The inspiration behind our logo and the values it represents
           </p>
@@ -68,17 +68,17 @@ const LogoMeaningSection: React.FC = () => {
             <h3 className="text-2xl font-bold font-montserrat mb-6">Logo Meaning</h3>
             <div className="space-y-6">
               <div>
-                <h4 className="text-xl font-bold text-[#F37022] mb-2">Stability & Progress</h4>
+                <h4 className="text-xl font-bold text-[#f47f0e] mb-2">Stability & Progress</h4>
                 <p>The structural elements of our logo represent our commitment to creating stable foundations while always moving forward.</p>
               </div>
               
               <div>
-                <h4 className="text-xl font-bold text-[#F37022] mb-2">Growth & Sustainability</h4>
+                <h4 className="text-xl font-bold text-[#f47f0e] mb-2">Growth & Sustainability</h4>
                 <p>The diagonal elements symbolize sustainable growth - our approach to business that ensures long-term success for our clients and communities.</p>
               </div>
               
               <div>
-                <h4 className="text-xl font-bold text-[#F37022] mb-2">Acceleration & Elevation</h4>
+                <h4 className="text-xl font-bold text-[#f47f0e] mb-2">Acceleration & Elevation</h4>
                 <p>The upward angles in our logo represent our drive to elevate standards and accelerate progress in every project we undertake.</p>
               </div>
             </div>

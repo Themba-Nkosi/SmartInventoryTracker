@@ -52,7 +52,7 @@ const VacanciesSection: React.FC = () => {
           <h2 className="text-3xl md:text-4xl font-bold text-[#303030] font-montserrat">
             Join Our Team
           </h2>
-          <div className="h-1 w-24 bg-[#F37022] mx-auto my-4 rounded-full"></div>
+          <div className="h-1 w-24 bg-[#f47f0e] mx-auto my-4 rounded-full"></div>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
             We're always looking for talented individuals to join our growing team. Check out our current openings below.
           </p>
@@ -60,16 +60,16 @@ const VacanciesSection: React.FC = () => {
 
         {isLoading ? (
           <div className="text-center py-8">
-            <div className="inline-block w-8 h-8 border-4 border-t-[#F37022] border-r-[#F37022] border-b-transparent border-l-transparent rounded-full animate-spin"></div>
+            <div className="inline-block w-8 h-8 border-4 border-t-[#f47f0e] border-r-[#f47f0e] border-b-transparent border-l-transparent rounded-full animate-spin"></div>
             <p className="mt-4 text-gray-600">Loading vacancies...</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-10">
             {displayedVacancies.map((vacancy: any) => (
-              <div key={vacancy.id} className="bg-gray-50 rounded-lg shadow-sm p-6 border-l-4 border-[#F37022] hover:shadow-md transition-shadow">
+              <div key={vacancy.id} className="bg-gray-50 rounded-lg shadow-sm p-6 border-l-4 border-[#f47f0e] hover:shadow-md transition-shadow">
                 <div className="flex justify-between items-start mb-3">
                   <h3 className="text-xl font-semibold text-[#303030]">{vacancy.title}</h3>
-                  <span className="bg-[#F37022]/10 text-[#F37022] text-xs px-2 py-1 rounded-full font-medium">
+                  <span className="bg-[#f47f0e]/10 text-[#f47f0e] text-xs px-2 py-1 rounded-full font-medium">
                     {vacancy.type}
                   </span>
                 </div>
@@ -90,7 +90,7 @@ const VacanciesSection: React.FC = () => {
                   {vacancy.description}
                 </p>
                 <Link href={`/vacancies/${vacancy.id}`}>
-                  <Button variant="outline" className="border-[#F37022] text-[#F37022] hover:bg-[#F37022] hover:text-white w-full">
+                  <Button variant="outline" className="border-[#f47f0e] text-[#f47f0e] hover:bg-[#f47f0e] hover:text-white w-full">
                     View Details
                   </Button>
                 </Link>
@@ -101,7 +101,7 @@ const VacanciesSection: React.FC = () => {
 
         <div className="text-center mt-8">
           <Link href="/vacancies">
-            <Button className="bg-[#F37022] hover:bg-[#F37022]/90 text-white">
+            <Button className="bg-[#f47f0e] hover:bg-[#f47f0e]/90 text-white">
               <FaBriefcase className="mr-2 h-4 w-4" />
               View All Vacancies
             </Button>

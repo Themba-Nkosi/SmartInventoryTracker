@@ -66,14 +66,14 @@ const ImpactSection: React.FC = () => {
         
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-16">
           <div className="bg-white bg-opacity-10 p-8 rounded-lg text-center transition-transform hover:scale-105">
-            <div ref={counterRef} className="text-[#F37022] text-5xl font-bold mb-4">0</div>
+            <div ref={counterRef} className="text-[#f47f0e] text-5xl font-bold mb-4">0</div>
             <h3 className="text-xl font-bold font-montserrat mb-2">Jobs Created</h3>
             <p>Providing employment opportunities across South Africa</p>
           </div>
           
           <div className="bg-white bg-opacity-10 p-8 rounded-lg text-center transition-transform hover:scale-105">
             <div className="text-white text-5xl mb-4 flex justify-center">
-              <GraduationCap className="text-[#F37022] h-12 w-12" />
+              <GraduationCap className="text-[#f47f0e] h-12 w-12" />
             </div>
             <h3 className="text-xl font-bold font-montserrat mb-2">Skills Upliftment</h3>
             <p>Training programs to develop technical and professional skills</p>
@@ -81,7 +81,7 @@ const ImpactSection: React.FC = () => {
           
           <div className="bg-white bg-opacity-10 p-8 rounded-lg text-center transition-transform hover:scale-105">
             <div className="text-white text-5xl mb-4 flex justify-center">
-              <Users className="text-[#F37022] h-12 w-12" />
+              <Users className="text-[#f47f0e] h-12 w-12" />
             </div>
             <h3 className="text-xl font-bold font-montserrat mb-2">Inclusive Workforce</h3>
             <p>Prioritizing women, youth, and persons with disabilities</p>
@@ -96,19 +96,19 @@ const ImpactSection: React.FC = () => {
             </p>
             <div className="space-y-4">
               <div className="flex items-start">
-                <div className="mr-3 text-[#F37022]">
+                <div className="mr-3 text-[#f47f0e]">
                   <CheckCircle className="h-5 w-5" />
                 </div>
                 <p>Creating sustainable employment in underdeveloped areas</p>
               </div>
               <div className="flex items-start">
-                <div className="mr-3 text-[#F37022]">
+                <div className="mr-3 text-[#f47f0e]">
                   <CheckCircle className="h-5 w-5" />
                 </div>
                 <p>Supporting small businesses within local communities</p>
               </div>
               <div className="flex items-start">
-                <div className="mr-3 text-[#F37022]">
+                <div className="mr-3 text-[#f47f0e]">
                   <CheckCircle className="h-5 w-5" />
                 </div>
                 <p>Developing skills that remain in the community</p>

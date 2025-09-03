@@ -75,7 +75,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
               className="max-w-full max-h-full object-contain"
             />
             <div className="absolute top-2 right-2">
-              <Badge variant="outline" className="bg-[#F37022]/80 text-white border-none">
+              <Badge variant="outline" className="bg-[#f47f0e]/80 text-white border-none">
                 {category}
               </Badge>
             </div>
@@ -83,7 +83,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
           <div className="p-5 flex-grow flex flex-col">
             <div className="mb-2">
-              <h3 className="text-xl font-bold text-[#F37022] mb-1">{title}</h3>
+              <h3 className="text-xl font-bold text-[#f47f0e] mb-1">{title}</h3>
               <p className="text-white/70 text-sm mb-3">Client: {client}</p>
             </div>
             <p className="text-white/80 text-sm mb-4 flex-grow">{description}</p>
@@ -96,16 +96,16 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                   <Coins className="h-3 w-3 mr-1" /> {value}
                 </div>
               </div>
-              <Button variant="outline" className="w-full text-[#F37022] border-[#F37022] hover:bg-[#F37022] hover:text-white">
+              <Button variant="outline" className="w-full text-[#f47f0e] border-[#f47f0e] hover:bg-[#f47f0e] hover:text-white">
                 View Details
               </Button>
             </div>
           </div>
         </div>
       </DialogTrigger>
-      <DialogContent className="sm:max-w-4xl bg-[#303030] text-white border-[#F37022]/20 max-h-[90vh] overflow-y-auto">
+      <DialogContent className="sm:max-w-4xl bg-[#303030] text-white border-[#f47f0e]/20 max-h-[90vh] overflow-y-auto">
         <DialogHeader>
-          <DialogTitle className="text-2xl text-[#F37022]">{title}</DialogTitle>
+          <DialogTitle className="text-2xl text-[#f47f0e]">{title}</DialogTitle>
           <DialogDescription className="text-white/70">
             Client: {client} | Completed: {completion}
           </DialogDescription>
@@ -136,7 +136,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                     {imageList.map((_, idx) => (
                       <div 
                         key={idx} 
-                        className={`w-2 h-2 rounded-full ${idx === currentImageIndex ? 'bg-[#F37022]' : 'bg-white/40'}`}
+                        className={`w-2 h-2 rounded-full ${idx === currentImageIndex ? 'bg-[#f47f0e]' : 'bg-white/40'}`}
                       />
                     ))}
                   </div>
@@ -148,7 +148,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 <button 
                   key={idx} 
                   onClick={(e) => { e.stopPropagation(); setCurrentImageIndex(idx); }}
-                  className={`w-12 h-12 overflow-hidden rounded ${idx === currentImageIndex ? 'ring-2 ring-[#F37022]' : 'opacity-70'}`}
+                  className={`w-12 h-12 overflow-hidden rounded ${idx === currentImageIndex ? 'ring-2 ring-[#f47f0e]' : 'opacity-70'}`}
                 >
                   <img src={src} alt={`Thumbnail ${idx}`} className="w-full h-full object-cover" />
                 </button>
@@ -162,25 +162,25 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
           </div>
           <div className="space-y-4">
             <div>
-              <h4 className="text-[#F37022] font-semibold mb-1">Project Details</h4>
+              <h4 className="text-[#f47f0e] font-semibold mb-1">Project Details</h4>
               <p className="text-white/80 text-sm">{description}</p>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div className="bg-black/20 p-3 rounded-md">
                 <h5 className="text-xs text-white/60 mb-1">Duration</h5>
                 <div className="flex items-center text-white">
-                  <Calendar className="h-4 w-4 mr-2 text-[#F37022]" /> {duration}
+                  <Calendar className="h-4 w-4 mr-2 text-[#f47f0e]" /> {duration}
                 </div>
               </div>
               <div className="bg-black/20 p-3 rounded-md">
                 <h5 className="text-xs text-white/60 mb-1">Project Value</h5>
                 <div className="flex items-center text-white">
-                  <Coins className="h-4 w-4 mr-2 text-[#F37022]" /> {value}
+                  <Coins className="h-4 w-4 mr-2 text-[#f47f0e]" /> {value}
                 </div>
               </div>
               <div className="bg-black/20 p-3 rounded-md">
                 <h5 className="text-xs text-white/60 mb-1">Category</h5>
-                <Badge variant="outline" className="bg-[#F37022]/80 text-white border-none">
+                <Badge variant="outline" className="bg-[#f47f0e]/80 text-white border-none">
                   {category}
                 </Badge>
               </div>
@@ -189,7 +189,7 @@ const ProjectCard: React.FC<ProjectCardProps> = ({
                 <p className="text-white">{completion}</p>
               </div>
             </div>
-            <Link href="/gallery" className="inline-flex items-center text-[#F37022] hover:underline text-sm">
+            <Link href="/gallery" className="inline-flex items-center text-[#f47f0e] hover:underline text-sm">
               View More Projects <ExternalLink className="ml-1 h-3 w-3" />
             </Link>
           </div>
@@ -280,13 +280,13 @@ const ProjectsSection: React.FC = () => {
     <section id="projects" className="py-16 md:py-24 bg-white">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-4">Project <span className="text-[#F37022]">Experience</span></h2>
+          <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-4">Project <span className="text-[#f47f0e]">Experience</span></h2>
           <p className="max-w-3xl mx-auto text-lg">Over 50 projects completed worth R300M+ across healthcare, infrastructure, education, and municipal sectors.</p>
         </div>
         
         {isLoading ? (
           <div className="text-center py-8">
-            <div className="inline-block w-8 h-8 border-4 border-t-[#F37022] border-r-[#F37022] border-b-transparent border-l-transparent rounded-full animate-spin"></div>
+            <div className="inline-block w-8 h-8 border-4 border-t-[#f47f0e] border-r-[#f47f0e] border-b-transparent border-l-transparent rounded-full animate-spin"></div>
             <p className="mt-4 text-gray-600">Loading projects...</p>
           </div>
         ) : (

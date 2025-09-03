@@ -75,7 +75,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: #F37022;
+  background: #f47f0e;
   opacity: 0.8;
   transform: skewY(-5deg);
   transform-origin: top right;
@@ -374,8 +374,8 @@
   margin-top: -100px; /* Negative margin to ensure seamless connection */
   background: repeating-linear-gradient(
     -45deg,
-    #F37022,
-    #F37022 10px,
+    #f47f0e,
+    #f47f0e 10px,
     #6C3B1C 10px,
     #6C3B1C 20px
   );

@@ -28,14 +28,14 @@ const ServiceCard: React.FC<ServiceCardProps> = ({ title, description, icon, ima
         <img src={image} alt={title} className="w-full h-full object-cover" />
       </div>
       <div className="p-6 relative">
-        <div className="w-16 h-16 rounded-full bg-[#F37022] flex items-center justify-center -mt-14 mb-4 border-4 border-white shadow-md z-10 relative">
+        <div className="w-16 h-16 rounded-full bg-[#f47f0e] flex items-center justify-center -mt-14 mb-4 border-4 border-white shadow-md z-10 relative">
           {icon}
         </div>
         <h3 className="text-xl font-bold font-montserrat mb-2">{title}</h3>
         <p className="mb-4">{description}</p>
         <button 
           onClick={scrollToContact}
-          className="text-[#F37022] font-medium hover:underline flex items-center"
+          className="text-[#f47f0e] font-medium hover:underline flex items-center"
         >
           Learn More <span className="ml-2">→</span>
         </button>
@@ -82,7 +82,7 @@ const ServicesSection: React.FC = () => {
     <section id="services" className="py-16 md:py-24 bg-[#D9D9D9] bg-opacity-20">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-4">Our <span className="text-[#F37022]">Services</span></h2>
+          <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-4">Our <span className="text-[#f47f0e]">Services</span></h2>
           <p className="max-w-3xl mx-auto text-lg">Comprehensive turnkey solutions delivered with hands-on expertise and attention to detail.</p>
         </div>
         

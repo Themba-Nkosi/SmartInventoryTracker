@@ -14,7 +14,7 @@ const PrivacyPolicy: React.FC = () => {
           <h1 className="text-3xl md:text-5xl font-bold text-[#303030] font-montserrat">
             Privacy Policy
           </h1>
-          <div className="h-1 w-24 bg-[#F37022] mx-auto my-4 rounded-full"></div>
+          <div className="h-1 w-24 bg-[#f47f0e] mx-auto my-4 rounded-full"></div>
           <p className="text-lg text-gray-600">
             Last updated: {new Date().toLocaleDateString('en-ZA')}
           </p>

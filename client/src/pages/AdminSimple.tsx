@@ -74,7 +74,7 @@ const AdminLogin: React.FC<{ onLogin: () => void }> = ({ onLogin }) => {
             </div>
             <Button 
               type="submit" 
-              className="w-full bg-[#F37022] hover:bg-[#e5641e]"
+              className="w-full bg-[#f47f0e] hover:bg-[#e5641e]"
               disabled={isLoading}
             >
               {isLoading ? 'Logging in...' : 'Login'}
@@ -197,7 +197,7 @@ const VacancyForm: React.FC<{
             <Button 
               type="submit" 
               disabled={isLoading}
-              className="bg-[#F37022] hover:bg-[#e5641e]"
+              className="bg-[#f47f0e] hover:bg-[#e5641e]"
             >
               {isLoading ? "Saving..." : vacancy ? "Update Vacancy" : "Add Vacancy"}
             </Button>
@@ -278,7 +278,7 @@ const VacanciesManagement: React.FC = () => {
   if (isLoading) {
     return (
       <div className="text-center py-10">
-        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#F37022] mx-auto mb-4"></div>
+        <div className="animate-spin rounded-full h-10 w-10 border-t-2 border-b-2 border-[#f47f0e] mx-auto mb-4"></div>
         <p className="text-gray-500">Loading vacancies...</p>
       </div>
     );
@@ -290,7 +290,7 @@ const VacanciesManagement: React.FC = () => {
         <h2 className="text-xl font-semibold">Manage Vacancies</h2>
         <Button 
           onClick={() => setIsAddingVacancy(true)}
-          className="bg-[#F37022] hover:bg-[#e5641e]"
+          className="bg-[#f47f0e] hover:bg-[#e5641e]"
         >
           Add New Vacancy
         </Button>

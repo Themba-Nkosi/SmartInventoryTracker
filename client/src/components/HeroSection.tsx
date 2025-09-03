@@ -68,7 +68,7 @@ const HeroSection: React.FC = () => {
             onClick={() => goToSlide(index)}
             className={`w-3 h-3 rounded-full transition-all duration-300 ${
               index === currentSlide 
-                ? 'bg-[#F37022] scale-110' 
+                ? 'bg-[#f47f0e] scale-110' 
                 : 'bg-white/50 hover:bg-white/75'
             }`}
             aria-label={`Go to slide ${index + 1}`}
@@ -85,7 +85,7 @@ const HeroSection: React.FC = () => {
           {/* 20th Anniversary Badge */}
           <div className="inline-flex items-center gap-3 mb-6 animate-fade-in">
             <div className="relative">
-              <div className="bg-gradient-to-r from-[#F37022] to-[#FF8C42] px-6 py-3 rounded-full shadow-lg border-2 border-white/20">
+              <div className="bg-gradient-to-r from-[#f47f0e] to-[#FF8C42] px-6 py-3 rounded-full shadow-lg border-2 border-white/20">
                 <div className="flex items-center gap-2">
                   <div className="w-6 h-6 bg-white/20 rounded-full flex items-center justify-center">
                     <span className="text-white text-xs font-bold">🎉</span>
@@ -108,7 +108,7 @@ const HeroSection: React.FC = () => {
             <span className="relative">
               Build. Grow. Inspire.
               {/* Decorative underline */}
-              <div className="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-[#F37022] via-yellow-400 to-[#F37022] rounded-full opacity-80"></div>
+              <div className="absolute -bottom-2 left-0 w-full h-1 bg-gradient-to-r from-[#f47f0e] via-yellow-400 to-[#f47f0e] rounded-full opacity-80"></div>
             </span>
           </h1>
           <p className="text-lg md:text-xl mb-10 animate-fade-in-delay-300">
@@ -117,7 +117,7 @@ const HeroSection: React.FC = () => {
           <div className="flex flex-col md:flex-row space-y-4 md:space-y-0 md:space-x-4 animate-fade-in-delay-600">
             <Button 
               onClick={() => scrollToSection('services')}
-              className="px-6 py-3 bg-[#F37022] hover:bg-[#F37022]/90 text-white"
+              className="px-6 py-3 bg-[#f47f0e] hover:bg-[#f47f0e]/90 text-white"
             >
               Explore Services
             </Button>

@@ -104,7 +104,7 @@ const AdminLogin: React.FC<{ onLogin: () => void }> = ({ onLogin }) => {
     <div className="min-h-screen bg-gray-50 flex items-center justify-center py-12 px-4">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
-          <CardTitle className="text-2xl font-bold text-[#F37022]">SKS CMS</CardTitle>
+          <CardTitle className="text-2xl font-bold text-[#f47f0e]">SKS CMS</CardTitle>
           <CardDescription>Content Management System</CardDescription>
         </CardHeader>
         <CardContent>
@@ -133,7 +133,7 @@ const AdminLogin: React.FC<{ onLogin: () => void }> = ({ onLogin }) => {
             <Button 
               type="submit" 
               disabled={isLoading}
-              className="w-full bg-[#F37022] hover:bg-[#e5641e]"
+              className="w-full bg-[#f47f0e] hover:bg-[#e5641e]"
             >
               {isLoading ? "Signing In..." : "Sign In"}
             </Button>
@@ -246,7 +246,7 @@ const VacancyForm: React.FC<{
             <Button 
               type="submit" 
               disabled={isLoading}
-              className="bg-[#F37022] hover:bg-[#e5641e]"
+              className="bg-[#f47f0e] hover:bg-[#e5641e]"
             >
               <Save className="h-4 w-4 mr-2" />
               {isLoading ? "Saving..." : "Save"}
@@ -373,7 +373,7 @@ const ProjectForm: React.FC<{
             <Button 
               type="submit" 
               disabled={isLoading}
-              className="bg-[#F37022] hover:bg-[#e5641e]"
+              className="bg-[#f47f0e] hover:bg-[#e5641e]"
             >
               <Save className="h-4 w-4 mr-2" />
               {isLoading ? "Saving..." : "Save"}
@@ -470,7 +470,7 @@ const CsiForm: React.FC<{
             <Button 
               type="submit" 
               disabled={isLoading}
-              className="bg-[#F37022] hover:bg-[#e5641e]"
+              className="bg-[#f47f0e] hover:bg-[#e5641e]"
             >
               <Save className="h-4 w-4 mr-2" />
               {isLoading ? "Saving..." : "Save"}
@@ -727,7 +727,7 @@ const CMSAdmin: React.FC = () => {
     return (
       <div className="min-h-screen bg-gray-50 flex items-center justify-center">
         <div className="text-center">
-          <div className="inline-block w-8 h-8 border-4 border-t-[#F37022] border-r-[#F37022] border-b-transparent border-l-transparent rounded-full animate-spin"></div>
+          <div className="inline-block w-8 h-8 border-4 border-t-[#f47f0e] border-r-[#f47f0e] border-b-transparent border-l-transparent rounded-full animate-spin"></div>
           <p className="mt-4 text-gray-600">Loading...</p>
         </div>
       </div>
@@ -748,7 +748,7 @@ const CMSAdmin: React.FC = () => {
         <div className="bg-white shadow-sm border-b">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="flex justify-between items-center py-4">
-              <h1 className="text-2xl font-bold text-[#F37022]">SKS Content Management</h1>
+              <h1 className="text-2xl font-bold text-[#f47f0e]">SKS Content Management</h1>
               <Button 
                 variant="outline" 
                 onClick={handleLogout}
@@ -785,7 +785,7 @@ const CMSAdmin: React.FC = () => {
                 <h2 className="text-xl font-semibold">Manage Careers</h2>
                 <Button 
                   onClick={() => setShowVacancyForm(true)}
-                  className="bg-[#F37022] hover:bg-[#e5641e]"
+                  className="bg-[#f47f0e] hover:bg-[#e5641e]"
                 >
                   <Plus className="h-4 w-4 mr-2" />
                   Add Vacancy
@@ -891,7 +891,7 @@ const CMSAdmin: React.FC = () => {
                 <h2 className="text-xl font-semibold">Manage Projects</h2>
                 <Button 
                   onClick={() => setShowProjectForm(true)}
-                  className="bg-[#F37022] hover:bg-[#e5641e]"
+                  className="bg-[#f47f0e] hover:bg-[#e5641e]"
                 >
                   <Plus className="h-4 w-4 mr-2" />
                   Add Project
@@ -997,7 +997,7 @@ const CMSAdmin: React.FC = () => {
                 <h2 className="text-xl font-semibold">Manage CSI Initiatives</h2>
                 <Button 
                   onClick={() => setShowInitiativeForm(true)}
-                  className="bg-[#F37022] hover:bg-[#e5641e]"
+                  className="bg-[#f47f0e] hover:bg-[#e5641e]"
                 >
                   <Plus className="h-4 w-4 mr-2" />
                   Add Initiative

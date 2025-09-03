@@ -67,7 +67,7 @@ const ClientsSection: React.FC = () => {
     <section id="clients" className="py-16 md:py-24 bg-[#D9D9D9] bg-opacity-10">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-4">Key <span className="text-[#F37022]">Clients</span></h2>
+          <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-4">Key <span className="text-[#f47f0e]">Clients</span></h2>
           <p className="max-w-3xl mx-auto text-lg">Trusted by leading organizations across South Africa.</p>
         </div>
         

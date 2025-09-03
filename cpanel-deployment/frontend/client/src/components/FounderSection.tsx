@@ -6,7 +6,7 @@ const FounderSection: React.FC = () => {
     <section id="founder" className="py-16 md:py-24 bg-white">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-4">Our <span className="text-[#F37022]">Story</span></h2>
+          <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-4">Our <span className="text-[#f47f0e]">Story</span></h2>
           <p className="max-w-3xl mx-auto text-lg">The vision and dedication behind SKS Business Solutions.</p>
         </div>
         
@@ -28,7 +28,7 @@ const FounderSection: React.FC = () => {
               <p className="mb-6">
                 Against all odds, our founder established SKS Business Solutions with a vision to create not just a construction company, but a vehicle for positive change in communities across South Africa. This commitment to purpose-driven business has guided our growth from day one.
               </p>
-              <p className="font-bold text-[#F37022]">
+              <p className="font-bold text-[#f47f0e]">
                 Our legacy continues as we build, grow, and inspire in every project we undertake.
               </p>
             </div>

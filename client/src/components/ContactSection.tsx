@@ -61,7 +61,7 @@ const ContactSection: React.FC = () => {
     <section id="contact" className="py-16 md:py-24 bg-white">
       <div className="container mx-auto px-4">
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-4">Contact <span className="text-[#F37022]">Us</span></h2>
+          <h2 className="text-3xl md:text-4xl font-bold font-montserrat mb-4">Contact <span className="text-[#f47f0e]">Us</span></h2>
           <p className="max-w-3xl mx-auto text-lg">Reach out to discuss your project needs or learn more about our services.</p>
         </div>
         
@@ -72,7 +72,7 @@ const ContactSection: React.FC = () => {
               
               <div className="space-y-4">
                 <div className="flex items-start">
-                  <div className="mr-4 bg-[#F37022] rounded-full p-3 text-white flex items-center justify-center">
+                  <div className="mr-4 bg-[#f47f0e] rounded-full p-3 text-white flex items-center justify-center">
                     <Phone className="h-5 w-5" />
                   </div>
                   <div>
@@ -82,7 +82,7 @@ const ContactSection: React.FC = () => {
                 </div>
                 
                 <div className="flex items-start">
-                  <div className="mr-4 bg-[#F37022] rounded-full p-3 text-white flex items-center justify-center">
+                  <div className="mr-4 bg-[#f47f0e] rounded-full p-3 text-white flex items-center justify-center">
                     <Mail className="h-5 w-5" />
                   </div>
                   <div>
@@ -92,7 +92,7 @@ const ContactSection: React.FC = () => {
                 </div>
                 
                 <div className="flex items-start">
-                  <div className="mr-4 bg-[#F37022] rounded-full p-3 text-white flex items-center justify-center">
+                  <div className="mr-4 bg-[#f47f0e] rounded-full p-3 text-white flex items-center justify-center">
                     <MapPin className="h-5 w-5" />
                   </div>
                   <div>
@@ -206,7 +206,7 @@ const ContactSection: React.FC = () => {
                 
                 <Button 
                   type="submit" 
-                  className="w-full bg-[#F37022] hover:bg-[#F37022]/90"
+                  className="w-full bg-[#f47f0e] hover:bg-[#f47f0e]/90"
                   disabled={isSubmitting}
                 >
                   {isSubmitting ? "Sending..." : "Send Message"}

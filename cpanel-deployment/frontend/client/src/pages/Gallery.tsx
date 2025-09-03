@@ -15,7 +15,7 @@ const GalleryPage: React.FC = () => {
           <h1 className="text-3xl md:text-5xl font-bold text-[#303030] font-montserrat">
             Project Gallery
           </h1>
-          <div className="h-1 w-24 bg-[#F37022] mx-auto my-4 rounded-full"></div>
+          <div className="h-1 w-24 bg-[#f47f0e] mx-auto my-4 rounded-full"></div>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
             Our project gallery is currently being updated with the latest images from our work.
           </p>

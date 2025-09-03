@@ -38,7 +38,7 @@ const VacanciesPage: React.FC = () => {
       <main className="pt-24 pb-20">
         <div className="container mx-auto px-4">
           <div className="text-center">
-            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#F37022] mx-auto"></div>
+            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-[#f47f0e] mx-auto"></div>
             <p className="mt-4 text-gray-600">Loading career opportunities...</p>
           </div>
         </div>
@@ -71,7 +71,7 @@ const VacanciesPage: React.FC = () => {
             <h1 className="text-3xl md:text-5xl font-bold text-[#303030] font-montserrat">
               Career Opportunities
             </h1>
-            <div className="h-1 w-24 bg-[#F37022] mx-auto my-4 rounded-full"></div>
+            <div className="h-1 w-24 bg-[#f47f0e] mx-auto my-4 rounded-full"></div>
             <p className="text-lg text-gray-600 max-w-3xl mx-auto">
               Join our team of dedicated professionals and build your career with one of South Africa's growing construction and maintenance service providers.
             </p>
@@ -100,7 +100,7 @@ const VacanciesPage: React.FC = () => {
           <h1 className="text-3xl md:text-5xl font-bold text-[#303030] font-montserrat">
             Career Opportunities
           </h1>
-          <div className="h-1 w-24 bg-[#F37022] mx-auto my-4 rounded-full"></div>
+          <div className="h-1 w-24 bg-[#f47f0e] mx-auto my-4 rounded-full"></div>
           <p className="text-lg text-gray-600 max-w-3xl mx-auto">
             Join our team of dedicated professionals and build your career with one of South Africa's growing construction and maintenance service providers.
           </p>
@@ -136,7 +136,7 @@ const VacanciesPage: React.FC = () => {
                 </p>
                 <div className="space-y-3">
                   <Input placeholder="Your Email Address" />
-                  <Button className="w-full bg-[#F37022] hover:bg-[#F37022]/90 text-white">
+                  <Button className="w-full bg-[#f47f0e] hover:bg-[#f47f0e]/90 text-white">
                     Subscribe to Alerts
                   </Button>
                 </div>
@@ -153,11 +153,11 @@ const VacanciesPage: React.FC = () => {
               
               <div className="space-y-4">
                 {filteredVacancies.map((vacancy: any) => (
-                  <Card key={vacancy.id} className={`cursor-pointer hover:border-[#F37022]/40 transition-colors ${selectedVacancy?.id === vacancy.id ? 'border-[#F37022]' : ''}`} onClick={() => setSelectedVacancy(vacancy)}>
+                  <Card key={vacancy.id} className={`cursor-pointer hover:border-[#f47f0e]/40 transition-colors ${selectedVacancy?.id === vacancy.id ? 'border-[#f47f0e]' : ''}`} onClick={() => setSelectedVacancy(vacancy)}>
                     <CardHeader className="pb-2">
                       <div className="flex justify-between items-start">
                         <CardTitle className="text-xl font-semibold text-[#303030]">{vacancy.title}</CardTitle>
-                        <span className="bg-[#F37022]/10 text-[#F37022] text-xs px-2 py-1 rounded-full font-medium">
+                        <span className="bg-[#f47f0e]/10 text-[#f47f0e] text-xs px-2 py-1 rounded-full font-medium">
                           {vacancy.type}
                         </span>
                       </div>
@@ -201,12 +201,12 @@ const VacanciesPage: React.FC = () => {
                         </svg>
                         {selectedVacancy.salary}
                       </span>
-                      <span className="bg-[#F37022]/10 text-[#F37022] text-xs px-2 py-1 rounded-full font-medium">
+                      <span className="bg-[#f47f0e]/10 text-[#f47f0e] text-xs px-2 py-1 rounded-full font-medium">
                         {selectedVacancy.type}
                       </span>
                     </div>
                   </div>
-                  <Button className="bg-[#F37022] hover:bg-[#F37022]/90 text-white">
+                  <Button className="bg-[#f47f0e] hover:bg-[#f47f0e]/90 text-white">
                     Apply Now
                   </Button>
                 </div>
