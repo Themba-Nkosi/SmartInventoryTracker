@@ -1,0 +1,87 @@
+Please do the following:
+
+Delete Notion files
+
+server/notion.ts
+
+server/notionRoutes.ts
+
+server/setup-notion.ts
+
+Remove imports & usage
+Search the whole repo for these (case-insensitive) and delete the import lines and any usages:
+
+from './notion'
+
+from "./notion"
+
+from './notionRoutes'
+
+from "./notionRoutes"
+
+from './setup-notion'
+
+from "./setup-notion"
+
+registerNotion(, getNotionDatabases(, extractPageIdFromUrl(
+
+app.use('/notion', app.use("/notion"
+
+Remove Notion env vars
+Delete any reads/uses of env vars like NOTION_* and remove those keys from example env files.
+
+Uninstall Notion dependency
+Remove @notionhq/client from package.json and lockfile.
+
+Harden server startup
+
+Add a health endpoint near the top of server/index.ts:
+
+app.get('/health', (_req, res) => res.json({ ok: true }));
+
+
+Replace the error handler with a non-crashing version:
+
+app.use((err, req, res, next) => {
+  const status = err.status || err.statusCode || 500;
+  const message = err.message || 'Internal Server Error';
+  console.error('[API ERROR]', { url: req.originalUrl, status, message, stack: err.stack });
+  if (res.headersSent) return next(err);
+  res.status(status).json({ message });
+});
+
+
+Ensure server listens on process.env.PORT:
+
+const PORT = Number(process.env.PORT) || 3000;
+app.listen(PORT, () => console.log('API listening on', PORT));
+
+
+Add process guards:
+
+process.on('unhandledRejection', r => console.error('[UNHANDLED]', r));
+process.on('uncaughtException', e => console.error('[UNCAUGHT]', e));
+
+
+Keep Supabase only
+
+Make sure Supabase is initialized using SUPABASE_URL + SUPABASE_KEY (service role) from env only on server.
+
+If any route still references Notion types/helpers, remove that code block or refactor to Supabase queries.
+
+Build/Run scripts for Render
+
+Add these scripts (if missing) to package.json:
+
+{
+  "scripts": {
+    "build:server": "esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outfile=dist/index.mjs",
+    "start": "node dist/index.mjs"
+  }
+}
+
+
+Ensure esbuild is in devDependencies; if Render can’t install dev deps, move it to dependencies.
+
+Clean imports
+After removal, run a full TypeScript build to ensure there are no dangling imports or unused symbols.

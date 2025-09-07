@@ -70,7 +70,7 @@ SKS Business Solutions is a comprehensive full-stack web application built for a
 
 ### Content Delivery Flow
 1. Frontend requests data via TanStack Query
-2. API routes fetch from database or Notion
+2. API routes fetch from database
 3. Fallback to static JSON files if external sources fail
 4. Optimistic updates for better user experience
 
