@@ -6,10 +6,8 @@ import { z } from "zod";
 import { sessionMiddleware } from "./sessionConfig";
 import adminRoutes from "./adminRoutes";
 import publicApiRoutes from "./publicApiRoutes";
-import notionRoutes from "./notionRoutes";
 import vacancyRoutes from "./vacancyRoutes";
 import path from "path";
-import { findDatabaseByTitle, getProjects, getVacancies } from "./notion";
 
 export async function registerRoutes(app: Express): Promise<Server> {
   // CORS configuration to allow credentials
@@ -32,58 +30,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Register API routes
   app.use('/api/admin', adminRoutes);
   app.use('/api/public', publicApiRoutes);
-  app.use('/api/notion', notionRoutes);
   app.use('/api/vacancies', vacancyRoutes);
   
-  // Run Notion setup - this route is used to initialize the CMS
-  app.get('/api/setup-notion', async (req: Request, res: Response) => {
-    try {
-      // Import and run the setup script
-      const setupModule = await import('./setup-notion');
-      res.json({ message: 'Notion setup initiated' });
-    } catch (error) {
-      console.error('Error running Notion setup:', error);
-      res.status(500).json({ error: 'Failed to run Notion setup' });
-    }
-  });
   
-  // Public CMS routes that override the database ones when Notion is available
-  
-  // Projects from Notion
-  app.get('/api/cms/projects', async (req: Request, res: Response) => {
-    try {
-      const projectsDb = await findDatabaseByTitle('Projects');
-      if (!projectsDb) {
-        // Fall back to database if Notion DB not found
-        return res.redirect('/api/public/projects');
-      }
-      
-      const projects = await getProjects(projectsDb.id);
-      return res.json(projects);
-    } catch (error) {
-      console.error('Error fetching projects from Notion:', error);
-      // Try the database route instead
-      return res.redirect('/api/public/projects');
-    }
-  });
 
-  // Vacancies from Notion
-  app.get('/api/cms/vacancies', async (req: Request, res: Response) => {
-    try {
-      const vacanciesDb = await findDatabaseByTitle('Vacancies');
-      if (!vacanciesDb) {
-        // Fall back to database if Notion DB not found
-        return res.redirect('/api/public/vacancies');
-      }
-      
-      const vacancies = await getVacancies(vacanciesDb.id);
-      return res.json(vacancies);
-    } catch (error) {
-      console.error('Error fetching vacancies from Notion:', error);
-      // Try the database route instead
-      return res.redirect('/api/public/vacancies');
-    }
-  });
   
   // Contact form submission route
   app.post('/api/contact', async (req: Request, res: Response) => {
