@@ -1,9 +1,8 @@
-import { Pool, neonConfig } from '@neondatabase/serverless';
-import { drizzle } from 'drizzle-orm/neon-serverless';
-import ws from "ws";
+import { drizzle } from 'drizzle-orm/postgres-js';
+import postgres from 'postgres';
+import pkg from 'pg';
+const { Pool } = pkg;
 import * as schema from "@shared/schema";
-
-neonConfig.webSocketConstructor = ws;
 
 if (!process.env.DATABASE_URL) {
   throw new Error(
@@ -11,5 +10,18 @@ if (!process.env.DATABASE_URL) {
   );
 }
 
-export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
-export const db = drizzle(pool, { schema });
+// Create a connection to Supabase using postgres-js for Drizzle
+const client = postgres(process.env.DATABASE_URL, {
+  ssl: 'require', // Supabase requires SSL
+  max: 10, // Connection pool size
+  max_lifetime: 60 * 30, // 30 minutes
+});
+
+// Create a Pool instance for session store compatibility
+export const pool = new Pool({
+  connectionString: process.env.DATABASE_URL,
+  ssl: { rejectUnauthorized: false }, // Supabase requires SSL
+  max: 10, // Connection pool size
+});
+
+export const db = drizzle(client, { schema });

@@ -116,13 +116,14 @@ export class DatabaseStorage implements IStorage {
   }
   
   async getAllVacancies(activeOnly = false): Promise<Vacancy[]> {
-    let query = db.select().from(vacancies);
-    
     if (activeOnly) {
-      query = query.where(eq(vacancies.active, true));
+      return await db.select().from(vacancies)
+        .where(eq(vacancies.active, true))
+        .orderBy(desc(vacancies.createdAt));
     }
     
-    return await query.orderBy(desc(vacancies.createdAt));
+    return await db.select().from(vacancies)
+      .orderBy(desc(vacancies.createdAt));
   }
   
   async deleteVacancy(id: number): Promise<boolean> {
@@ -150,17 +151,27 @@ export class DatabaseStorage implements IStorage {
   }
   
   async getAllGalleryImages(category?: string, activeOnly = false): Promise<GalleryImage[]> {
-    let query = db.select().from(galleryImages);
+    // Handle different filter combinations
+    if (category && category !== 'all' && activeOnly) {
+      return await db.select().from(galleryImages)
+        .where(eq(galleryImages.category, category) && eq(galleryImages.active, true))
+        .orderBy(asc(galleryImages.sortOrder), desc(galleryImages.createdAt));
+    }
     
     if (category && category !== 'all') {
-      query = query.where(eq(galleryImages.category, category));
+      return await db.select().from(galleryImages)
+        .where(eq(galleryImages.category, category))
+        .orderBy(asc(galleryImages.sortOrder), desc(galleryImages.createdAt));
     }
     
     if (activeOnly) {
-      query = query.where(eq(galleryImages.active, true));
+      return await db.select().from(galleryImages)
+        .where(eq(galleryImages.active, true))
+        .orderBy(asc(galleryImages.sortOrder), desc(galleryImages.createdAt));
     }
     
-    return await query.orderBy(asc(galleryImages.sortOrder), desc(galleryImages.createdAt));
+    return await db.select().from(galleryImages)
+      .orderBy(asc(galleryImages.sortOrder), desc(galleryImages.createdAt));
   }
   
   async deleteGalleryImage(id: number): Promise<boolean> {
@@ -188,17 +199,27 @@ export class DatabaseStorage implements IStorage {
   }
   
   async getAllCsiInitiatives(category?: string, activeOnly = false): Promise<CsiInitiative[]> {
-    let query = db.select().from(csiInitiatives);
+    // Handle different filter combinations
+    if (category && category !== 'all' && activeOnly) {
+      return await db.select().from(csiInitiatives)
+        .where(eq(csiInitiatives.category, category) && eq(csiInitiatives.active, true))
+        .orderBy(asc(csiInitiatives.sortOrder), desc(csiInitiatives.createdAt));
+    }
     
     if (category && category !== 'all') {
-      query = query.where(eq(csiInitiatives.category, category));
+      return await db.select().from(csiInitiatives)
+        .where(eq(csiInitiatives.category, category))
+        .orderBy(asc(csiInitiatives.sortOrder), desc(csiInitiatives.createdAt));
     }
     
     if (activeOnly) {
-      query = query.where(eq(csiInitiatives.active, true));
+      return await db.select().from(csiInitiatives)
+        .where(eq(csiInitiatives.active, true))
+        .orderBy(asc(csiInitiatives.sortOrder), desc(csiInitiatives.createdAt));
     }
     
-    return await query.orderBy(asc(csiInitiatives.sortOrder), desc(csiInitiatives.createdAt));
+    return await db.select().from(csiInitiatives)
+      .orderBy(asc(csiInitiatives.sortOrder), desc(csiInitiatives.createdAt));
   }
   
   async deleteCsiInitiative(id: number): Promise<boolean> {
