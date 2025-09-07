@@ -2,7 +2,7 @@
 
 ## Overview
 
-SKS Business Solutions is a comprehensive full-stack web application built for a construction and maintenance services company. The application serves as both a public-facing website and a content management system (CMS) with administrative capabilities. It features a modern React frontend with a Node.js/Express backend, PostgreSQL database with Drizzle ORM, and integrates with Notion as an external CMS.
+SKS Business Solutions is a comprehensive full-stack web application built for a construction and maintenance services company. The application serves as both a public-facing website and a content management system (CMS) with administrative capabilities. It features a modern React frontend with a Node.js/Express backend, and uses Supabase as the primary PostgreSQL database with Drizzle ORM.
 
 ## System Architecture
 
@@ -46,13 +46,12 @@ SKS Business Solutions is a comprehensive full-stack web application built for a
 - Modular route organization:
   - `/api/admin/*` - Administrative functions
   - `/api/public/*` - Public content access
-  - `/api/notion/*` - Notion CMS integration
   - `/api/vacancies/*` - Job posting management
 
 ### 4. Content Management
-- Dual content strategy: Database + Notion CMS
-- File-based fallback system for static content
-- Dynamic content loading with graceful degradation
+- Database-driven content management using Supabase
+- Administrative interface for content editing
+- RESTful API for content delivery
 
 ### 5. Frontend Features
 - Responsive design optimized for mobile and desktop
@@ -84,8 +83,7 @@ SKS Business Solutions is a comprehensive full-stack web application built for a
 ## External Dependencies
 
 ### Core Dependencies
-- **@neondatabase/serverless**: PostgreSQL connection pooling
-- **@notionhq/client**: Notion API integration
+- **postgres**: PostgreSQL connection for Supabase
 - **@tanstack/react-query**: Server state management
 - **drizzle-orm**: Type-safe database operations
 - **express-session**: Session management
