@@ -6,6 +6,9 @@ const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
 
+// Health endpoint
+app.get('/health', (_req, res) => res.json({ ok: true }));
+
 app.use((req, res, next) => {
   const start = Date.now();
   const path = req.path;
@@ -39,12 +42,12 @@ app.use((req, res, next) => {
 (async () => {
   const server = await registerRoutes(app);
 
-  app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
+  app.use((err: any, req: Request, res: Response, next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
-    const message = err.message || "Internal Server Error";
-
+    const message = err.message || 'Internal Server Error';
+    console.error('[API ERROR]', { url: req.originalUrl, status, message, stack: err.stack });
+    if (res.headersSent) return next(err);
     res.status(status).json({ message });
-    throw err;
   });
 
   // importantly only setup vite in development and after
@@ -56,15 +59,17 @@ app.use((req, res, next) => {
     serveStatic(app);
   }
 
-  // ALWAYS serve the app on port 5000
-  // this serves both the API and the client.
-  // It is the only port that is not firewalled.
-  const port = 5000;
+  // Use environment PORT or default to 5000 for Replit
+  const PORT = Number(process.env.PORT) || 5000;
   server.listen({
-    port,
+    port: PORT,
     host: "0.0.0.0",
     reusePort: true,
   }, () => {
-    log(`serving on port ${port}`);
+    log(`serving on port ${PORT}`);
   });
 })();
+
+// Process guards
+process.on('unhandledRejection', r => console.error('[UNHANDLED]', r));
+process.on('uncaughtException', e => console.error('[UNCAUGHT]', e));
